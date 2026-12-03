@@ -1,0 +1,109 @@
+:root {
+  --bg: #10131a;
+  --panel: #181d27;
+  --ink: #e8ecf3;
+  --dim: #93a0b4;
+  --accent: #57d9a3;
+  --warn: #ffd166;
+  --bad: #ef6f6c;
+  --blind: rgba(239, 111, 108, 0.22);
+  --blind-edge: rgba(239, 111, 108, 0.75);
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font: 14px/1.5 "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+}
+
+.layout {
+  display: flex;
+  gap: 20px;
+  padding: 20px;
+  align-items: flex-start;
+  flex-wrap: wrap;
+}
+
+.stage { position: relative; }
+
+#screen {
+  background: #0c0f15;
+  border: 1px solid #2a3242;
+  border-radius: 10px;
+  display: block;
+}
+
+.hud {
+  display: flex;
+  gap: 16px;
+  margin-top: 8px;
+  color: var(--dim);
+  flex-wrap: wrap;
+}
+
+.hud span {
+  background: var(--panel);
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-variant-numeric: tabular-nums;
+}
+
+.panel {
+  width: 380px;
+  background: var(--panel);
+  border: 1px solid #2a3242;
+  border-radius: 10px;
+  padding: 16px;
+}
+
+h1 { font-size: 18px; margin: 0 0 8px; }
+h2 { font-size: 14px; margin: 18px 0 6px; color: var(--accent); }
+
+.hint { color: var(--dim); font-size: 13px; }
+
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 12px 0;
+}
+
+button {
+  background: #232b3a;
+  color: var(--ink);
+  border: 1px solid #33405a;
+  border-radius: 8px;
+  padding: 7px 12px;
+  cursor: pointer;
+}
+button:hover { border-color: var(--accent); }
+
+.slider {
+  display: block;
+  color: var(--dim);
+  margin: 10px 0;
+}
+.slider input { width: 100%; }
+
+.status {
+  background: #0e1219;
+  border-left: 3px solid var(--accent);
+  padding: 8px 10px;
+  border-radius: 4px;
+  min-height: 20px;
+}
+
+.report {
+  background: #0e1219;
+  border: 1px solid #232b3a;
+  border-radius: 8px;
+  padding: 10px;
+  margin: 0;
+  max-height: 260px;
+  overflow: auto;
+  font-size: 12px;
+  white-space: pre-wrap;
+}

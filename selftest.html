@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <title>节奏演奏台 · 浏览器自检</title>
+  <link rel="stylesheet" href="./web/styles.css" />
+</head>
+<body>
+  <main class="panel" style="margin:24px; max-width:760px;">
+    <h1>浏览器自检</h1>
+    <p class="hint">复用与 Node 测试相同的核心模块，直接在页面中验证全部不变量。</p>
+    <button id="run">运行自检</button>
+    <pre id="out" class="report" style="max-height:520px; margin-top:12px;">等待运行。</pre>
+  </main>
+  <script type="module">
+    import { getVisibleNotes } from '../src/core/chart.js';
+    import { runSimulation } from '../src/core/simulation.js';
+    import {
+      assertInverseMatchesBruteForce,
+      assertVisibleSetsAgree,
+      assertMultiInterval,
+    } from '../src/core/verify.js';
+    import { saveRun, loadRun, assertReportsMatch } from '../src/core/storage.js';
+    import {
+      buildSampleChart, buildDeterministicInputs, DEFAULT_VIEW, SIMULATION_OPTIONS,
+    } from '../src/sample-chart.js';
+
+    const out = document.getElementById('out');
+    const log = (msg) => { out.textContent += `\n${msg}`; };
+
+    document.getElementById('run').addEventListener('click', () => {
+      out.textContent = '开始自检...';
+      try {
+        const built = buildSampleChart();
+        const { chart, probes } = built;
+        for (const lane of chart.lanes) {
+          assertInverseMatchesBruteForce(lane.timeline, 2000);
+          log(`[ok] ${lane.id} 轨里程反解与暴力扫描一致`);
+        }
+        const zz = chart.laneById.get('Z').timeline;
+        const intervals = assertMultiInterval(zz, 1.5, 3.5, 3);
+        log(`[ok] 倒卷/停拍产生 ${intervals.length} 个候选区间`);
+
+        let checked = 0;
+        for (let t = 0; t <= 18; t += 0.25) {
+          for (const viewMiles of [2.5, 4, 6]) {
+            const view = {
+              height: 600,
+              judgeY: DEFAULT_VIEW.judgeY,
+              viewMiles,
+              viewMileage: zz.mileageAt(t),
+              time: t,
+            };
+            assertVisibleSetsAgree(chart, view, `t=${t}`);
+            checked += 1;
+          }
+        }
+        log(`[ok] ${checked} 个视角下可见事件集合与全谱扫描一致`);
+
+        const inputs = buildDeterministicInputs(probes);
+        const r1 = runSimulation(chart, inputs, SIMULATION_OPTIONS);
+        const r2 = runSimulation(chart, inputs, SIMULATION_OPTIONS);
+        if (JSON.stringify(r1) !== JSON.stringify(r2)) throw new Error('回放不确定');
+        log(`[ok] 确定性输入回放稳定：perfect=${r1.judgements.perfect} good=${r1.judgements.good} miss=${r1.judgements.miss}`);
+
+        const key = saveRun(r1, inputs, 'rhythm-station.selftest');
+        const restored = loadRun(key);
+        assertReportsMatch(r1, restored);
+        const replayed = runSimulation(chart, restored.inputs, SIMULATION_OPTIONS);
+        assertReportsMatch(replayed, restored);
+        log(`[ok] 保存/载入后可见音符计数仍绑定原输入（快照 ${r1.visibilityLog.length} 行）`);
+
+        const visibleNow = getVisibleNotes(chart, r1.duration, {
+          height: 600,
+          judgeY: DEFAULT_VIEW.judgeY,
+          viewMiles: r1.finalViewMiles,
+          viewMileage: zz.mileageAt(r1.duration),
+        });
+        log(`[ok] 最终可见计数 ${visibleNow.length}，总音符 ${r1.totalNotes}`);
+        log('\n全部通过。');
+      } catch (err) {
+        log(`[失败] ${err.message}`);
+      }
+    });
+  </script>
+</body>
+</html>

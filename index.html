@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>节奏演奏台 · 遮挡下落</title>
+  <link rel="stylesheet" href="./web/styles.css" />
+</head>
+<body>
+  <main class="layout">
+    <section class="stage">
+      <canvas id="screen" width="720" height="600"></canvas>
+      <div class="hud">
+        <span id="hud-time">音频时刻 0.00s</span>
+        <span id="hud-visible">可见音符 0</span>
+        <span id="hud-rate">时钟 x1.00</span>
+        <span id="hud-miles">视距 4.0 里程</span>
+        <span id="hud-score">P 0 / G 0 / M 0</span>
+      </div>
+    </section>
+
+    <aside class="panel">
+      <h1>节奏演奏台</h1>
+      <p class="hint">
+        鼠标点击轨道判定，<b>1 / 2</b> 键判定两条轨；<b>←/→</b> 拖动视距；
+        <b>空格</b> 播放/暂停，<b>R</b> 回放可重复输入，<b>T</b> 浏览器自检。
+      </p>
+
+      <div class="controls">
+        <button id="btn-play">播放</button>
+        <button id="btn-rate">停拍边界时钟 x1.00</button>
+        <button id="btn-replay">回放确定性输入</button>
+        <button id="btn-save">保存结算</button>
+        <button id="btn-load">载入并核对</button>
+        <button id="btn-selftest">浏览器自检</button>
+      </div>
+
+      <label class="slider">
+        视距（显示里程窗口）
+        <input id="view-miles" type="range" min="2" max="8" step="0.1" value="4" />
+        <span id="view-miles-val">4.0</span>
+      </label>
+
+      <div id="status" class="status">就绪。</div>
+
+      <h2>结算与显隐复盘</h2>
+      <pre id="report" class="report">尚未运行。</pre>
+
+      <h2>最近点击回查</h2>
+      <pre id="trace" class="report">点击画面中的音符位置以查看候选与可判定目标。</pre>
+    </aside>
+  </main>
+  <script type="module" src="./web/demo.js"></script>
+</body>
+</html>

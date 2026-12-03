@@ -1,0 +1,125 @@
+import { insideAnyInterval } from './timeline.js';
+
+const EPS = 1e-9;
+
+export function createChart(def) {
+  const lanes = def.lanes.map((lane) => ({
+    id: lane.id,
+    label: lane.label ?? lane.id,
+    timeline: lane.timeline,
+  }));
+  const laneById = new Map(lanes.map((l) => [l.id, l]));
+
+  const notes = def.notes.map((n) => {
+    if (!laneById.has(n.laneId)) throw new Error(`note on unknown lane ${n.laneId}`);
+    if (!Number.isFinite(n.time) || n.time < 0) throw new Error('invalid note time');
+    return {
+      id: n.id,
+      laneId: n.laneId,
+      time: n.time,
+      mileage: laneById.get(n.laneId).timeline.mileageAt(n.time),
+    };
+  });
+
+  const occluders = (def.occluders ?? []).map((o) => ({
+    id: o.id,
+    laneId: o.laneId ?? null,
+    yTop: o.yTop,
+    yBottom: o.yBottom,
+  }));
+
+  return {
+    id: def.id,
+    title: def.title ?? def.id,
+    lanes,
+    laneById,
+    notes,
+    occluders,
+  };
+}
+
+// view: { height(px), judgeY(fraction), viewMiles(miles per full height), viewMileage }
+export function noteScreenY(note, view) {
+  return view.height * (view.judgeY - (note.mileage - view.viewMileage) / view.viewMiles);
+}
+
+function occluderRange(o, view) {
+  const top = view.height * o.yTop;
+  const bottom = view.height * o.yBottom;
+  return [Math.min(top, bottom), Math.max(top, bottom)];
+}
+
+function occluded(chart, note, view, y) {
+  for (const o of chart.occluders) {
+    if (o.laneId !== null && o.laneId !== note.laneId) continue;
+    const [top, bottom] = occluderRange(o, view);
+    if (y >= top - EPS && y <= bottom + EPS) return true;
+  }
+  return false;
+}
+
+function candidateIntervals(lane, view) {
+  const mTop = view.viewMileage + view.judgeY * view.viewMiles;
+  const mBottom = view.viewMileage - (1 - view.judgeY) * view.viewMiles;
+  return lane.timeline.inverseMileageRange(mBottom, mTop);
+}
+
+export function getVisibleNotes(chart, time, view) {
+  const result = [];
+  for (const lane of chart.lanes) {
+    const intervals = candidateIntervals(lane, view);
+    const notes = chart.notes.filter((n) => n.laneId === lane.id);
+    for (const note of notes) {
+      if (!insideAnyInterval(intervals, note.time)) continue;
+      const y = noteScreenY(note, view);
+      if (y < -EPS || y > view.height + EPS) continue;
+      if (occluded(chart, note, view, y)) continue;
+      result.push({ note, y });
+    }
+  }
+  result.sort((a, b) => a.y - b.y || a.note.id.localeCompare(b.note.id));
+  return result;
+}
+
+export function fullScanVisibleNotes(chart, view) {
+  const result = [];
+  for (const note of chart.notes) {
+    const y = noteScreenY(note, view);
+    if (y < -EPS || y > view.height + EPS) continue;
+    if (occluded(chart, note, view, y)) continue;
+    result.push({ note, y });
+  }
+  result.sort((a, b) => a.y - b.y || a.note.id.localeCompare(b.note.id));
+  return result;
+}
+
+export function hitTest(chart, time, laneId, y, view, options = {}) {
+  const lane = chart.laneById.get(laneId);
+  if (!lane) throw new Error(`unknown lane ${laneId}`);
+  const tolerancePx = options.tolerancePx ?? 14;
+  const timingWindow = options.timingWindow ?? 0.18;
+
+  // 点选回查以显示里程（像素 y）为准：停拍区同屏叠放的音符全部列为候选，
+  // 再由音频时刻决定谁真正可判定，不能只做单调索引筛选。
+  const candidates = chart.notes
+    .filter((n) => n.laneId === laneId)
+    .map((n) => ({ note: n, y: noteScreenY(n, view) }))
+    .filter((c) => Math.abs(c.y - y) <= tolerancePx)
+    .map((c) => ({
+      ...c,
+      timeError: Math.abs(c.note.time - time),
+      judgeable: Math.abs(c.note.time - time) <= timingWindow,
+    }))
+    .sort((a, b) => (
+      (a.timeError - b.timeError)
+      || (Math.abs(a.y - y) - Math.abs(b.y - y))
+      || a.note.id.localeCompare(b.note.id)
+    ));
+
+  const target = candidates.find((c) => c.judgeable) ?? null;
+  return {
+    clicked: { laneId, y, time },
+    candidates,
+    target,
+  };
+}
