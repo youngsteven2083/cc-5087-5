@@ -1,4 +1,30 @@
-const EPS = 1e-9;
+export const EPS = 1e-9;
+
+export function segmentKind(s) {
+  if (Math.abs(s.speed) < EPS) return 'stop';
+  return s.speed < 0 ? 'reverse' : 'forward';
+}
+
+// 单个速度段把里程窗口 [mLo,mHi] 投影回音频时间区间（含停拍整段命中）。
+// 返回的区间带段内方向与端点顺序信息，供段反向索引与重叠边界分别维护。
+export function projectSegment(seg, mLo, mHi) {
+  const mLow = Math.min(mLo, mHi);
+  const mHigh = Math.max(mLo, mHi);
+  const { t0, t1, speed, m0 } = seg;
+  if (Math.abs(speed) < EPS) {
+    if (m0 >= mLow - EPS && m0 <= mHigh + EPS) {
+      return { a: t0, b: t1, reversed: false, stop: true };
+    }
+    return null;
+  }
+  const m1 = m0 + speed * (t1 - t0);
+  const tA = t0 + (mLow - m0) / speed;
+  const tB = t0 + (mHigh - m0) / speed;
+  const a = Math.max(t0, Math.min(tA, tB));
+  const b = Math.min(t1, Math.max(tA, tB));
+  if (b - a < -EPS) return null;
+  return { a, b: Math.max(a, b), reversed: speed < 0, stop: false, m1 };
+}
 
 export function buildTimeline(segments) {
   if (!Array.isArray(segments) || segments.length === 0) {
@@ -13,11 +39,16 @@ export function buildTimeline(segments) {
     }
   }
 
-  let mileage = 0;
-  for (const s of segs) {
-    s.m0 = mileage;
-    mileage += s.speed * (s.t1 - s.t0);
+  let version = 0;
+
+  function recomputeMileage() {
+    let mileage = 0;
+    for (const s of segs) {
+      s.m0 = mileage;
+      mileage += s.speed * (s.t1 - s.t0);
+    }
   }
+  recomputeMileage();
   const duration = segs[segs.length - 1].t1;
 
   function segmentAt(t) {
@@ -36,30 +67,35 @@ export function buildTimeline(segments) {
   }
 
   function inverseMileageRange(lo, hi) {
-    const mLo = Math.min(lo, hi);
-    const mHi = Math.max(lo, hi);
     const raw = [];
-    for (const s of segs) {
-      if (Math.abs(s.speed) < EPS) {
-        if (s.m0 >= mLo - EPS && s.m0 <= mHi + EPS) {
-          raw.push([s.t0, s.t1]);
-        }
-        continue;
-      }
-      const tA = s.t0 + (mLo - s.m0) / s.speed;
-      const tB = s.t0 + (mHi - s.m0) / s.speed;
-      const a = Math.max(s.t0, Math.min(tA, tB));
-      const b = Math.min(s.t1, Math.max(tA, tB));
-      if (b - a >= -EPS) raw.push([a, Math.max(a, b)]);
-    }
+    segs.forEach((s, i) => {
+      const p = projectSegment(s, lo, hi);
+      if (p) raw.push([p.a, p.b]);
+      void i;
+    });
     return mergeIntervals(raw);
+  }
+
+  // 改速度曲线：只替换指定段的速度并重算里程链，版本号递增。
+  // 区间索引据此做局部失效（见 interval-index.js 的 BoundaryStore）。
+  function setSegmentSpeed(index, speed) {
+    const s = segs[index];
+    if (!s) throw new Error(`segment ${index} does not exist`);
+    if (!Number.isFinite(speed)) throw new Error('speed must be finite');
+    if (Math.abs(speed) < EPS) speed = 0;
+    s.speed = speed;
+    recomputeMileage();
+    version += 1;
+    return version;
   }
 
   return {
     segments: segs,
     duration,
+    get version() { return version; },
     mileageAt,
     inverseMileageRange,
+    setSegmentSpeed,
     speedAt(t) {
       return segmentAt(t).speed;
     },

@@ -13,14 +13,16 @@
     <pre id="out" class="report" style="max-height:520px; margin-top:12px;">等待运行。</pre>
   </main>
   <script type="module">
-    import { getVisibleNotes } from '../src/core/chart.js';
+    import { getVisibleNotes, fullScanVisibleNotes } from '../src/core/chart.js';
     import { runSimulation } from '../src/core/simulation.js';
     import {
       assertInverseMatchesBruteForce,
       assertVisibleSetsAgree,
       assertMultiInterval,
     } from '../src/core/verify.js';
-    import { saveRun, loadRun, assertReportsMatch } from '../src/core/storage.js';
+    import { saveRun, loadRun, assertReportsMatch, saveBeatRecords } from '../src/core/storage.js';
+    import { getChartVisibilityIndex } from '../src/core/visibility-index.js';
+    import { buildVisibilityRecords } from '../src/core/beat.js';
     import {
       buildSampleChart, buildDeterministicInputs, DEFAULT_VIEW, SIMULATION_OPTIONS,
     } from '../src/sample-chart.js';
@@ -69,6 +71,70 @@
         const replayed = runSimulation(chart, restored.inputs, SIMULATION_OPTIONS);
         assertReportsMatch(replayed, restored);
         log(`[ok] 保存/载入后可见音符计数仍绑定原输入（快照 ${r1.visibilityLog.length} 行）`);
+
+        // ---- 区间索引专项：三策略 parity / 边界分表与局部失效 / 同刻重叠 / 拍位记录 ----
+        const idx = getChartVisibilityIndex(chart);
+        let idxChecks = 0;
+        for (let t = 0; t <= 18; t += 0.5) {
+          const view = {
+            height: 600,
+            judgeY: DEFAULT_VIEW.judgeY,
+            viewMiles: 4,
+            viewMileage: zz.mileageAt(t),
+            time: t,
+          };
+          const scan = fullScanVisibleNotes(chart, view).map((v) => v.note.id).sort();
+          for (const strategy of ['segment', 'merged', 'reference']) {
+            const ids = getVisibleNotes(chart, t, view, { strategy })
+              .map((v) => v.note.id).sort();
+            if (JSON.stringify(ids) !== JSON.stringify(scan)) {
+              throw new Error(`区间索引 parity 失败：${strategy} t=${t}`);
+            }
+            idxChecks += 1;
+          }
+        }
+        log(`[ok] segment/merged/reference 三策略 × 37 时刻集合均等于全谱扫描（${idxChecks} 次查询）`);
+
+        const snap = idx.boundarySnapshot('Z');
+        if (!snap.reverseBoundaries.some((b) => b.segmentIndex === 1)) {
+          throw new Error('反向段边界表缺少 reverse#1');
+        }
+        const boundaryLog = idx.invalidateLaneSegment('Z', 1, 'selftest');
+        if (!boundaryLog.droppedKeys.includes('reverse#1')) {
+          throw new Error('局部失效日志未记录丢弃 reverse#1');
+        }
+        log(`[ok] 反向段/重叠段边界分表；局部失效丢弃 [${boundaryLog.droppedKeys.join(', ')}]，失效后 parity 仍由上一步网格覆盖`);
+
+        const ovTime = probes.overlap.audioTime;
+        const ovView = {
+          height: 600,
+          judgeY: DEFAULT_VIEW.judgeY,
+          viewMiles: 4,
+          viewMileage: zz.mileageAt(ovTime),
+          time: ovTime,
+        };
+        const ovScan = fullScanVisibleNotes(chart, ovView).map((v) => v.note.id).sort();
+        const ovSeg = getVisibleNotes(chart, ovTime, ovView, { strategy: 'segment' })
+          .map((v) => v.note.id).sort();
+        if (!ovScan.includes('OVL-F') || !ovScan.includes('OVL-R')) {
+          throw new Error('同刻倒向+正向重叠音符未同时进入全扫集合');
+        }
+        if (JSON.stringify(ovSeg) !== JSON.stringify(ovScan)) {
+          throw new Error('重叠时刻 segment 集合与全扫不一致');
+        }
+        log(`[ok] t=${ovTime} 同刻倒向 OVL-R + 正向 OVL-F 同屏，四实现计数=${ovScan.length} 且集合=全扫`);
+
+        const records = buildVisibilityRecords(r1.visibilityLog, chart);
+        const recordsKey = saveBeatRecords(
+          records,
+          { source: 'selftest', chartId: chart.id },
+          'rhythm-station.beat-records.selftest',
+        );
+        if (!records.every((r) => typeof r.beatRef === 'string')) {
+          throw new Error('拍位记录缺少 beatRef');
+        }
+        const overlapRow = records.find((r) => Math.abs(r.time - 2.5) < 1e-6);
+        log(`[ok] 拍位回指记录 ${records.length} 行已保存（${recordsKey}）；t=2.5 → ${overlapRow?.beatRef}，同拍音符 [${(overlapRow?.beatNoteIds ?? []).join(',')}]`);
 
         const visibleNow = getVisibleNotes(chart, r1.duration, {
           height: 600,

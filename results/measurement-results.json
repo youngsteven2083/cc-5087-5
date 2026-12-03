@@ -1,0 +1,3850 @@
+{
+  "taskId": "20d1b0ba-0cd5-4b29-a106-b78f33238adf",
+  "gitHead": "8773e8718ec011dbce759152ec5601718f38672d",
+  "node": "v22.23.4",
+  "platform": "linux",
+  "elapsedMs": 21744,
+  "profile": "node",
+  "generatedAt": "2026-12-03T22:18:15.450Z",
+  "conditions": {
+    "chartId": "occluded-fall-01",
+    "title": "遮挡下落 · 倒卷与停拍",
+    "height": 600,
+    "judgeY": 0.85,
+    "viewMiles": 4,
+    "refLaneId": "Z",
+    "timeStart": 0,
+    "timeEnd": 18,
+    "timeStep": 0.25,
+    "denseWindow": {
+      "start": 4,
+      "end": 8,
+      "step": 0.05,
+      "laneId": "F",
+      "segmentRange": [
+        4.2,
+        7.8
+      ],
+      "denseNoteCount": 13
+    },
+    "canonicalOcclusionTime": 4.8,
+    "overlapTime": 2.5,
+    "beatBpm": 120,
+    "warmup": 12,
+    "rounds": 120,
+    "hotpathBatches": 3,
+    "hotpathRoundsPerBatch": 60,
+    "scaleSizes": [
+      64,
+      1000,
+      5000,
+      20000,
+      100000
+    ],
+    "scaleViews": 25,
+    "scaleRoundsDefault": 24,
+    "scaleRoundsLarge": 12,
+    "slowPlaybackRates": [
+      1,
+      0.5
+    ],
+    "eps": 1e-9
+  },
+  "productionStrategy": "segment",
+  "strategySelection": {
+    "candidates": [
+      "reference",
+      "segment",
+      "merged"
+    ],
+    "scoring": "样本谱 73 个观察时刻的网格中位耗时 + 各放大规模网格中位耗时×2，取总分最小者；正确性必须全部一致。",
+    "scores": {
+      "segment": 786.7071,
+      "merged": 826.4532
+    },
+    "selectedByScore": "segment",
+    "scoreGapRelativePercent": 5.05,
+    "withinNoiseBand": false,
+    "tieBreak": null,
+    "selected": "segment",
+    "sampleMedianMs": {
+      "reference": 0.496,
+      "segment": 0.3961,
+      "merged": 0.3374
+    },
+    "sampleSpeedupVsReference": {
+      "segment": 1.25,
+      "merged": 1.47
+    },
+    "note": "reference 是修改前的全谱枚举热点，仅作基准；生产默认策略在 chart.js 中按本次实测选定。"
+  },
+  "strategyBenchmarks": {
+    "reference": {
+      "strategy": "reference",
+      "gridQueries": 73,
+      "rounds": 120,
+      "medianMs": 0.496,
+      "meanMs": 0.5214,
+      "minMs": 0.4548,
+      "maxMs": 0.9155,
+      "medianUsPerQuery": 6.795,
+      "totalVisibleAcrossGrid": 1723,
+      "opsPerGrid": {
+        "intervalComputations": 146,
+        "noteFilterScans": 10074,
+        "notesExamined": 5037,
+        "intervalComparisons": 6538,
+        "occluderChecks": 1973,
+        "visibleNotes": 1723,
+        "clippedByOccluder": 250,
+        "clippedByTime": 3064
+      }
+    },
+    "segment": {
+      "strategy": "segment",
+      "gridQueries": 73,
+      "rounds": 120,
+      "medianMs": 0.3961,
+      "meanMs": 0.4252,
+      "minMs": 0.3798,
+      "maxMs": 0.8349,
+      "medianUsPerQuery": 5.426,
+      "totalVisibleAcrossGrid": 1723,
+      "opsPerGrid": {
+        "segmentEvaluations": 438,
+        "timeRangeCount": 384,
+        "binarySearchComparisons": 3906,
+        "notesFetched": 1973,
+        "candidateNotes": 1973,
+        "occluderChecks": 1973,
+        "visibleNotes": 1723,
+        "clippedByOccluder": 250
+      }
+    },
+    "merged": {
+      "strategy": "merged",
+      "gridQueries": 73,
+      "rounds": 120,
+      "medianMs": 0.3374,
+      "meanMs": 0.3957,
+      "minMs": 0.3228,
+      "maxMs": 1.0408,
+      "medianUsPerQuery": 4.622,
+      "totalVisibleAcrossGrid": 1723,
+      "opsPerGrid": {
+        "mergedRangeQueries": 146,
+        "timeRangeCount": 209,
+        "binarySearchComparisons": 2156,
+        "notesFetched": 1973,
+        "candidateNotes": 1973,
+        "occluderChecks": 1973,
+        "visibleNotes": 1723,
+        "clippedByOccluder": 250
+      }
+    }
+  },
+  "denseSegmentLookup": {
+    "grid": {
+      "strategy": "segment",
+      "gridQueries": 81,
+      "rounds": 60,
+      "medianMs": 0.4621,
+      "meanMs": 0.4837,
+      "minMs": 0.4436,
+      "maxMs": 0.8533,
+      "medianUsPerQuery": 5.705,
+      "totalVisibleAcrossGrid": 2045,
+      "opsPerGrid": {
+        "segmentEvaluations": 486,
+        "timeRangeCount": 470,
+        "binarySearchComparisons": 4777,
+        "notesFetched": 2409,
+        "candidateNotes": 2409,
+        "occluderChecks": 2409,
+        "visibleNotes": 2045,
+        "clippedByOccluder": 364
+      }
+    },
+    "rangeLookup": {
+      "segmentRange": [
+        4.2,
+        7.8
+      ],
+      "foundCount": 13,
+      "oldFullFilter": {
+        "medianNsPerOp": 120.392
+      },
+      "indexedBinarySearch": {
+        "medianNsPerOp": 18.767
+      },
+      "speedup": 6.42
+    }
+  },
+  "parity": {
+    "comparedViews": 73,
+    "mismatchCount": 0,
+    "mismatches": []
+  },
+  "clipAudit": {
+    "viewCount": 73,
+    "perViewCounts": [
+      {
+        "time": 0,
+        "visible": 24,
+        "clippedTime": 41,
+        "clippedScreen": 0,
+        "clippedOccluder": 4
+      },
+      {
+        "time": 0.25,
+        "visible": 28,
+        "clippedTime": 37,
+        "clippedScreen": 0,
+        "clippedOccluder": 4
+      },
+      {
+        "time": 0.5,
+        "visible": 28,
+        "clippedTime": 37,
+        "clippedScreen": 0,
+        "clippedOccluder": 4
+      },
+      {
+        "time": 0.75,
+        "visible": 29,
+        "clippedTime": 36,
+        "clippedScreen": 0,
+        "clippedOccluder": 4
+      },
+      {
+        "time": 1,
+        "visible": 30,
+        "clippedTime": 35,
+        "clippedScreen": 0,
+        "clippedOccluder": 4
+      },
+      {
+        "time": 1.25,
+        "visible": 24,
+        "clippedTime": 37,
+        "clippedScreen": 0,
+        "clippedOccluder": 8
+      },
+      {
+        "time": 1.5,
+        "visible": 25,
+        "clippedTime": 36,
+        "clippedScreen": 0,
+        "clippedOccluder": 8
+      },
+      {
+        "time": 1.75,
+        "visible": 27,
+        "clippedTime": 38,
+        "clippedScreen": 0,
+        "clippedOccluder": 4
+      },
+      {
+        "time": 2,
+        "visible": 28,
+        "clippedTime": 37,
+        "clippedScreen": 0,
+        "clippedOccluder": 4
+      },
+      {
+        "time": 2.25,
+        "visible": 27,
+        "clippedTime": 40,
+        "clippedScreen": 0,
+        "clippedOccluder": 2
+      },
+      {
+        "time": 2.5,
+        "visible": 28,
+        "clippedTime": 39,
+        "clippedScreen": 0,
+        "clippedOccluder": 2
+      },
+      {
+        "time": 2.75,
+        "visible": 25,
+        "clippedTime": 41,
+        "clippedScreen": 0,
+        "clippedOccluder": 3
+      },
+      {
+        "time": 3,
+        "visible": 26,
+        "clippedTime": 40,
+        "clippedScreen": 0,
+        "clippedOccluder": 3
+      },
+      {
+        "time": 3.25,
+        "visible": 24,
+        "clippedTime": 42,
+        "clippedScreen": 0,
+        "clippedOccluder": 3
+      },
+      {
+        "time": 3.5,
+        "visible": 25,
+        "clippedTime": 41,
+        "clippedScreen": 0,
+        "clippedOccluder": 3
+      },
+      {
+        "time": 3.75,
+        "visible": 17,
+        "clippedTime": 49,
+        "clippedScreen": 0,
+        "clippedOccluder": 3
+      },
+      {
+        "time": 4,
+        "visible": 18,
+        "clippedTime": 48,
+        "clippedScreen": 0,
+        "clippedOccluder": 3
+      },
+      {
+        "time": 4.25,
+        "visible": 17,
+        "clippedTime": 49,
+        "clippedScreen": 0,
+        "clippedOccluder": 3
+      },
+      {
+        "time": 4.5,
+        "visible": 25,
+        "clippedTime": 41,
+        "clippedScreen": 0,
+        "clippedOccluder": 3
+      },
+      {
+        "time": 4.75,
+        "visible": 24,
+        "clippedTime": 42,
+        "clippedScreen": 0,
+        "clippedOccluder": 3
+      },
+      {
+        "time": 5,
+        "visible": 26,
+        "clippedTime": 40,
+        "clippedScreen": 0,
+        "clippedOccluder": 3
+      },
+      {
+        "time": 5.25,
+        "visible": 25,
+        "clippedTime": 41,
+        "clippedScreen": 0,
+        "clippedOccluder": 3
+      },
+      {
+        "time": 5.5,
+        "visible": 28,
+        "clippedTime": 39,
+        "clippedScreen": 0,
+        "clippedOccluder": 2
+      },
+      {
+        "time": 5.75,
+        "visible": 27,
+        "clippedTime": 40,
+        "clippedScreen": 0,
+        "clippedOccluder": 2
+      },
+      {
+        "time": 6,
+        "visible": 28,
+        "clippedTime": 37,
+        "clippedScreen": 0,
+        "clippedOccluder": 4
+      },
+      {
+        "time": 6.25,
+        "visible": 27,
+        "clippedTime": 38,
+        "clippedScreen": 0,
+        "clippedOccluder": 4
+      },
+      {
+        "time": 6.5,
+        "visible": 25,
+        "clippedTime": 36,
+        "clippedScreen": 0,
+        "clippedOccluder": 8
+      },
+      {
+        "time": 6.75,
+        "visible": 24,
+        "clippedTime": 37,
+        "clippedScreen": 0,
+        "clippedOccluder": 8
+      },
+      {
+        "time": 7,
+        "visible": 30,
+        "clippedTime": 35,
+        "clippedScreen": 0,
+        "clippedOccluder": 4
+      },
+      {
+        "time": 7.25,
+        "visible": 29,
+        "clippedTime": 36,
+        "clippedScreen": 0,
+        "clippedOccluder": 4
+      },
+      {
+        "time": 7.5,
+        "visible": 28,
+        "clippedTime": 37,
+        "clippedScreen": 0,
+        "clippedOccluder": 4
+      },
+      {
+        "time": 7.75,
+        "visible": 28,
+        "clippedTime": 37,
+        "clippedScreen": 0,
+        "clippedOccluder": 4
+      },
+      {
+        "time": 8,
+        "visible": 24,
+        "clippedTime": 41,
+        "clippedScreen": 0,
+        "clippedOccluder": 4
+      },
+      {
+        "time": 8.25,
+        "visible": 28,
+        "clippedTime": 37,
+        "clippedScreen": 0,
+        "clippedOccluder": 4
+      },
+      {
+        "time": 8.5,
+        "visible": 28,
+        "clippedTime": 37,
+        "clippedScreen": 0,
+        "clippedOccluder": 4
+      },
+      {
+        "time": 8.75,
+        "visible": 29,
+        "clippedTime": 36,
+        "clippedScreen": 0,
+        "clippedOccluder": 4
+      },
+      {
+        "time": 9,
+        "visible": 30,
+        "clippedTime": 35,
+        "clippedScreen": 0,
+        "clippedOccluder": 4
+      },
+      {
+        "time": 9.25,
+        "visible": 24,
+        "clippedTime": 37,
+        "clippedScreen": 0,
+        "clippedOccluder": 8
+      },
+      {
+        "time": 9.5,
+        "visible": 25,
+        "clippedTime": 36,
+        "clippedScreen": 0,
+        "clippedOccluder": 8
+      },
+      {
+        "time": 9.75,
+        "visible": 27,
+        "clippedTime": 38,
+        "clippedScreen": 0,
+        "clippedOccluder": 4
+      },
+      {
+        "time": 10,
+        "visible": 28,
+        "clippedTime": 37,
+        "clippedScreen": 0,
+        "clippedOccluder": 4
+      },
+      {
+        "time": 10.25,
+        "visible": 27,
+        "clippedTime": 40,
+        "clippedScreen": 0,
+        "clippedOccluder": 2
+      },
+      {
+        "time": 10.5,
+        "visible": 28,
+        "clippedTime": 39,
+        "clippedScreen": 0,
+        "clippedOccluder": 2
+      },
+      {
+        "time": 10.75,
+        "visible": 25,
+        "clippedTime": 41,
+        "clippedScreen": 0,
+        "clippedOccluder": 3
+      },
+      {
+        "time": 11,
+        "visible": 26,
+        "clippedTime": 40,
+        "clippedScreen": 0,
+        "clippedOccluder": 3
+      },
+      {
+        "time": 11.25,
+        "visible": 26,
+        "clippedTime": 40,
+        "clippedScreen": 0,
+        "clippedOccluder": 3
+      },
+      {
+        "time": 11.5,
+        "visible": 26,
+        "clippedTime": 40,
+        "clippedScreen": 0,
+        "clippedOccluder": 3
+      },
+      {
+        "time": 11.75,
+        "visible": 26,
+        "clippedTime": 40,
+        "clippedScreen": 0,
+        "clippedOccluder": 3
+      },
+      {
+        "time": 12,
+        "visible": 26,
+        "clippedTime": 40,
+        "clippedScreen": 0,
+        "clippedOccluder": 3
+      },
+      {
+        "time": 12.25,
+        "visible": 26,
+        "clippedTime": 40,
+        "clippedScreen": 0,
+        "clippedOccluder": 3
+      },
+      {
+        "time": 12.5,
+        "visible": 26,
+        "clippedTime": 40,
+        "clippedScreen": 0,
+        "clippedOccluder": 3
+      },
+      {
+        "time": 12.75,
+        "visible": 26,
+        "clippedTime": 40,
+        "clippedScreen": 0,
+        "clippedOccluder": 3
+      },
+      {
+        "time": 13,
+        "visible": 26,
+        "clippedTime": 40,
+        "clippedScreen": 0,
+        "clippedOccluder": 3
+      },
+      {
+        "time": 13.25,
+        "visible": 26,
+        "clippedTime": 40,
+        "clippedScreen": 0,
+        "clippedOccluder": 3
+      },
+      {
+        "time": 13.5,
+        "visible": 26,
+        "clippedTime": 40,
+        "clippedScreen": 0,
+        "clippedOccluder": 3
+      },
+      {
+        "time": 13.75,
+        "visible": 26,
+        "clippedTime": 40,
+        "clippedScreen": 0,
+        "clippedOccluder": 3
+      },
+      {
+        "time": 14,
+        "visible": 26,
+        "clippedTime": 40,
+        "clippedScreen": 0,
+        "clippedOccluder": 3
+      },
+      {
+        "time": 14.25,
+        "visible": 24,
+        "clippedTime": 42,
+        "clippedScreen": 0,
+        "clippedOccluder": 3
+      },
+      {
+        "time": 14.5,
+        "visible": 25,
+        "clippedTime": 41,
+        "clippedScreen": 0,
+        "clippedOccluder": 3
+      },
+      {
+        "time": 14.75,
+        "visible": 17,
+        "clippedTime": 49,
+        "clippedScreen": 0,
+        "clippedOccluder": 3
+      },
+      {
+        "time": 15,
+        "visible": 18,
+        "clippedTime": 48,
+        "clippedScreen": 0,
+        "clippedOccluder": 3
+      },
+      {
+        "time": 15.25,
+        "visible": 15,
+        "clippedTime": 51,
+        "clippedScreen": 0,
+        "clippedOccluder": 3
+      },
+      {
+        "time": 15.5,
+        "visible": 16,
+        "clippedTime": 50,
+        "clippedScreen": 0,
+        "clippedOccluder": 3
+      },
+      {
+        "time": 15.75,
+        "visible": 15,
+        "clippedTime": 51,
+        "clippedScreen": 0,
+        "clippedOccluder": 3
+      },
+      {
+        "time": 16,
+        "visible": 14,
+        "clippedTime": 52,
+        "clippedScreen": 0,
+        "clippedOccluder": 3
+      },
+      {
+        "time": 16.25,
+        "visible": 14,
+        "clippedTime": 53,
+        "clippedScreen": 0,
+        "clippedOccluder": 2
+      },
+      {
+        "time": 16.5,
+        "visible": 13,
+        "clippedTime": 54,
+        "clippedScreen": 0,
+        "clippedOccluder": 2
+      },
+      {
+        "time": 16.75,
+        "visible": 12,
+        "clippedTime": 55,
+        "clippedScreen": 0,
+        "clippedOccluder": 2
+      },
+      {
+        "time": 17,
+        "visible": 12,
+        "clippedTime": 55,
+        "clippedScreen": 0,
+        "clippedOccluder": 2
+      },
+      {
+        "time": 17.25,
+        "visible": 12,
+        "clippedTime": 56,
+        "clippedScreen": 0,
+        "clippedOccluder": 1
+      },
+      {
+        "time": 17.5,
+        "visible": 12,
+        "clippedTime": 57,
+        "clippedScreen": 0,
+        "clippedOccluder": 0
+      },
+      {
+        "time": 17.75,
+        "visible": 10,
+        "clippedTime": 58,
+        "clippedScreen": 0,
+        "clippedOccluder": 1
+      },
+      {
+        "time": 18,
+        "visible": 9,
+        "clippedTime": 59,
+        "clippedScreen": 0,
+        "clippedOccluder": 1
+      }
+    ],
+    "keyMoments": [
+      {
+        "time": 4.8,
+        "counts": {
+          "visible": 24,
+          "clippedTime": 42,
+          "clippedScreen": 0,
+          "clippedOccluder": 3
+        },
+        "clippedIds": {
+          "visible": [
+            "F-e5",
+            "F-e6",
+            "F-dense0",
+            "F-dense1",
+            "F-dense4",
+            "F-dense5",
+            "F-dense6",
+            "F-dense7",
+            "F-dense8",
+            "Z-up5",
+            "Z-up6",
+            "Z-down0",
+            "Z-down1",
+            "Z-stop0",
+            "Z-stop1",
+            "Z-stop2",
+            "Z-stop3",
+            "Z-stop4",
+            "Z-tail0",
+            "Z-tail1",
+            "Z-tail2",
+            "Z-tail4",
+            "Z-tail5",
+            "Z-tail6"
+          ],
+          "clippedTime": [
+            "F-e0",
+            "F-e1",
+            "F-e2",
+            "F-e3",
+            "F-dense9",
+            "F-dense10",
+            "F-dense11",
+            "F-dense12",
+            "F-mid0",
+            "F-mid1",
+            "F-mid2",
+            "F-mid3",
+            "F-mid4",
+            "F-stop0",
+            "F-stop1",
+            "F-stop2",
+            "F-stop3",
+            "F-stop4",
+            "F-stop5",
+            "F-tail0",
+            "F-tail1",
+            "F-tail2",
+            "F-tail3",
+            "F-tail4",
+            "F-tail5",
+            "F-tail6",
+            "Z-up0",
+            "Z-up1",
+            "Z-up2",
+            "Z-up3",
+            "Z-down2",
+            "Z-down3",
+            "Z-down4",
+            "Z-down5",
+            "Z-down6",
+            "Z-recover0",
+            "Z-recover1",
+            "Z-recover2",
+            "Z-recover3",
+            "Z-recover4",
+            "OVL-F",
+            "OVL-R"
+          ],
+          "clippedScreen": [],
+          "clippedOccluder": [
+            "F-dense2",
+            "F-dense3",
+            "Z-tail3"
+          ]
+        }
+      },
+      {
+        "time": 2.5,
+        "counts": {
+          "visible": 28,
+          "clippedTime": 39,
+          "clippedScreen": 0,
+          "clippedOccluder": 2
+        },
+        "clippedIds": {
+          "visible": [
+            "F-e3",
+            "F-e5",
+            "F-e6",
+            "F-dense1",
+            "F-dense2",
+            "F-dense3",
+            "F-dense4",
+            "F-dense5",
+            "Z-up3",
+            "Z-up5",
+            "Z-up6",
+            "Z-down0",
+            "Z-down1",
+            "Z-down2",
+            "Z-down3",
+            "Z-recover3",
+            "Z-recover4",
+            "Z-stop0",
+            "Z-stop1",
+            "Z-stop2",
+            "Z-stop3",
+            "Z-stop4",
+            "Z-tail0",
+            "Z-tail2",
+            "Z-tail3",
+            "Z-tail4",
+            "OVL-F",
+            "OVL-R"
+          ],
+          "clippedTime": [
+            "F-e0",
+            "F-e1",
+            "F-e2",
+            "F-dense6",
+            "F-dense7",
+            "F-dense8",
+            "F-dense9",
+            "F-dense10",
+            "F-dense11",
+            "F-dense12",
+            "F-mid0",
+            "F-mid1",
+            "F-mid2",
+            "F-mid3",
+            "F-mid4",
+            "F-stop0",
+            "F-stop1",
+            "F-stop2",
+            "F-stop3",
+            "F-stop4",
+            "F-stop5",
+            "F-tail0",
+            "F-tail1",
+            "F-tail2",
+            "F-tail3",
+            "F-tail4",
+            "F-tail5",
+            "F-tail6",
+            "Z-up0",
+            "Z-up1",
+            "Z-up2",
+            "Z-down4",
+            "Z-down5",
+            "Z-down6",
+            "Z-recover0",
+            "Z-recover1",
+            "Z-recover2",
+            "Z-tail5",
+            "Z-tail6"
+          ],
+          "clippedScreen": [],
+          "clippedOccluder": [
+            "F-dense0",
+            "Z-tail1"
+          ]
+        }
+      },
+      {
+        "time": 12.5,
+        "counts": {
+          "visible": 26,
+          "clippedTime": 40,
+          "clippedScreen": 0,
+          "clippedOccluder": 3
+        },
+        "clippedIds": {
+          "visible": [
+            "F-e5",
+            "F-e6",
+            "F-dense0",
+            "F-dense3",
+            "F-dense4",
+            "F-dense5",
+            "F-dense6",
+            "F-dense7",
+            "Z-up5",
+            "Z-up6",
+            "Z-down0",
+            "Z-down1",
+            "Z-down2",
+            "Z-recover4",
+            "Z-stop0",
+            "Z-stop1",
+            "Z-stop2",
+            "Z-stop3",
+            "Z-stop4",
+            "Z-tail0",
+            "Z-tail1",
+            "Z-tail3",
+            "Z-tail4",
+            "Z-tail5",
+            "OVL-F",
+            "OVL-R"
+          ],
+          "clippedTime": [
+            "F-e0",
+            "F-e1",
+            "F-e2",
+            "F-e3",
+            "F-dense8",
+            "F-dense9",
+            "F-dense10",
+            "F-dense11",
+            "F-dense12",
+            "F-mid0",
+            "F-mid1",
+            "F-mid2",
+            "F-mid3",
+            "F-mid4",
+            "F-stop0",
+            "F-stop1",
+            "F-stop2",
+            "F-stop3",
+            "F-stop4",
+            "F-stop5",
+            "F-tail0",
+            "F-tail1",
+            "F-tail2",
+            "F-tail3",
+            "F-tail4",
+            "F-tail5",
+            "F-tail6",
+            "Z-up0",
+            "Z-up1",
+            "Z-up2",
+            "Z-up3",
+            "Z-down3",
+            "Z-down4",
+            "Z-down5",
+            "Z-down6",
+            "Z-recover0",
+            "Z-recover1",
+            "Z-recover2",
+            "Z-recover3",
+            "Z-tail6"
+          ],
+          "clippedScreen": [],
+          "clippedOccluder": [
+            "F-dense1",
+            "F-dense2",
+            "Z-tail2"
+          ]
+        }
+      },
+      {
+        "time": 18,
+        "counts": {
+          "visible": 9,
+          "clippedTime": 59,
+          "clippedScreen": 0,
+          "clippedOccluder": 1
+        },
+        "clippedIds": {
+          "visible": [
+            "F-dense8",
+            "F-dense9",
+            "F-dense10",
+            "F-dense11",
+            "F-dense12",
+            "F-mid1",
+            "F-mid2",
+            "F-mid3",
+            "Z-tail6"
+          ],
+          "clippedTime": [
+            "F-e0",
+            "F-e1",
+            "F-e2",
+            "F-e3",
+            "F-e5",
+            "F-e6",
+            "F-dense0",
+            "F-dense1",
+            "F-dense2",
+            "F-dense3",
+            "F-dense4",
+            "F-dense5",
+            "F-dense6",
+            "F-dense7",
+            "F-mid4",
+            "F-stop0",
+            "F-stop1",
+            "F-stop2",
+            "F-stop3",
+            "F-stop4",
+            "F-stop5",
+            "F-tail0",
+            "F-tail1",
+            "F-tail2",
+            "F-tail3",
+            "F-tail4",
+            "F-tail5",
+            "F-tail6",
+            "Z-up0",
+            "Z-up1",
+            "Z-up2",
+            "Z-up3",
+            "Z-up5",
+            "Z-up6",
+            "Z-down0",
+            "Z-down1",
+            "Z-down2",
+            "Z-down3",
+            "Z-down4",
+            "Z-down5",
+            "Z-down6",
+            "Z-recover0",
+            "Z-recover1",
+            "Z-recover2",
+            "Z-recover3",
+            "Z-recover4",
+            "Z-stop0",
+            "Z-stop1",
+            "Z-stop2",
+            "Z-stop3",
+            "Z-stop4",
+            "Z-tail0",
+            "Z-tail1",
+            "Z-tail2",
+            "Z-tail3",
+            "Z-tail4",
+            "Z-tail5",
+            "OVL-F",
+            "OVL-R"
+          ],
+          "clippedScreen": [],
+          "clippedOccluder": [
+            "F-mid0"
+          ]
+        }
+      }
+    ],
+    "indexMismatches": []
+  },
+  "boundaryIndex": {
+    "boundaryTables": {
+      "canonicalTime": 4.8,
+      "canonicalViewMileage": 3.2,
+      "mileageWindow": {
+        "bottom": 2.6,
+        "top": 6.6
+      },
+      "reverseBoundaries": [
+        {
+          "segmentIndex": 1,
+          "kind": "reverse",
+          "tStart": 4,
+          "tEnd": 8,
+          "speed": -1,
+          "mileageLow": 0,
+          "mileageHigh": 4,
+          "direction": -1
+        }
+      ],
+      "overlapBoundaries": [
+        {
+          "id": "overlap-0",
+          "tStart": 2.6,
+          "tEnd": 5.4,
+          "members": [
+            {
+              "segmentIndex": 0,
+              "kind": "forward",
+              "tStart": 2.6,
+              "tEnd": 4
+            },
+            {
+              "segmentIndex": 1,
+              "kind": "reverse",
+              "tStart": 4,
+              "tEnd": 5.4
+            }
+          ],
+          "segmentIndices": [
+            0,
+            1
+          ]
+        },
+        {
+          "id": "overlap-1",
+          "tStart": 10.6,
+          "tEnd": 17.6,
+          "members": [
+            {
+              "segmentIndex": 2,
+              "kind": "forward",
+              "tStart": 10.6,
+              "tEnd": 11
+            },
+            {
+              "segmentIndex": 3,
+              "kind": "stop",
+              "tStart": 11,
+              "tEnd": 14
+            },
+            {
+              "segmentIndex": 4,
+              "kind": "forward",
+              "tStart": 14,
+              "tEnd": 17.6
+            }
+          ],
+          "segmentIndices": [
+            2,
+            3,
+            4
+          ]
+        }
+      ]
+    },
+    "sampleMutation": {
+      "laneId": "Z",
+      "segmentIndex": 1,
+      "oldSpeed": -1,
+      "newSpeed": -2,
+      "timelineVersion": 1,
+      "invalidationLogEntry": {
+        "seq": 1,
+        "segmentIndex": 1,
+        "reason": "speed-curve-change",
+        "timelineVersion": 1,
+        "droppedKeys": [
+          "reverse#1",
+          "overlap:overlap-0"
+        ],
+        "rebuiltKeys": [
+          "reverse#1"
+        ],
+        "untouchedReverseBounds": []
+      },
+      "parity": {
+        "comparedViews": 37,
+        "mismatchCount": 0,
+        "mismatches": []
+      },
+      "ok": true
+    },
+    "localInvalidationScope": {
+      "reverseKeysBefore": [
+        1,
+        3
+      ],
+      "reverseKeysAfter": [
+        3,
+        1
+      ],
+      "logEntry": {
+        "seq": 1,
+        "segmentIndex": 1,
+        "reason": "speed-curve-change",
+        "timelineVersion": 1,
+        "droppedKeys": [
+          "reverse#1"
+        ],
+        "rebuiltKeys": [
+          "reverse#1"
+        ],
+        "untouchedReverseBounds": [
+          3
+        ]
+      },
+      "parity": {
+        "comparedViews": 41,
+        "mismatchCount": 0
+      },
+      "ok": true
+    },
+    "farLastNoteVerification": {
+      "cases": [
+        {
+          "label": "window-below-far",
+          "viewMileage": 0,
+          "expectFar": false,
+          "farY": -540,
+          "scanHasFar": false,
+          "indexHasFar": false,
+          "referenceHasFar": false,
+          "setsAgree": true
+        },
+        {
+          "label": "window-mid",
+          "viewMileage": 3,
+          "expectFar": false,
+          "farY": -90,
+          "scanHasFar": false,
+          "indexHasFar": false,
+          "referenceHasFar": false,
+          "setsAgree": true
+        },
+        {
+          "label": "window-edge-covers-far",
+          "viewMileage": 3.6,
+          "expectFar": true,
+          "farY": 0,
+          "scanHasFar": true,
+          "indexHasFar": true,
+          "referenceHasFar": true,
+          "setsAgree": true
+        },
+        {
+          "label": "camera-at-far",
+          "viewMileage": 7,
+          "expectFar": true,
+          "farY": 510,
+          "scanHasFar": true,
+          "indexHasFar": true,
+          "referenceHasFar": true,
+          "setsAgree": true
+        }
+      ],
+      "ok": true
+    },
+    "ok": true
+  },
+  "slowPlayback": {
+    "chartId": "scaled-2000-high-7",
+    "noteCount": 2002,
+    "rates": [
+      1,
+      0.5
+    ],
+    "normalSnapshotRows": 49,
+    "slowSnapshotRows": 49,
+    "replayStable": true,
+    "judgementTotals": {
+      "normal": {
+        "perfect": 0,
+        "good": 0,
+        "miss": 2002
+      },
+      "slow": {
+        "perfect": 0,
+        "good": 0,
+        "miss": 2002
+      }
+    },
+    "exactBeatMoments": 49,
+    "exactMomentMismatches": [],
+    "beatMomentRows": [
+      {
+        "beatRef": "bar1.beat1",
+        "time": 0,
+        "count": 243,
+        "equal": true
+      },
+      {
+        "beatRef": "bar1.beat2",
+        "time": 0.5,
+        "count": 277,
+        "equal": true
+      },
+      {
+        "beatRef": "bar1.beat3",
+        "time": 1,
+        "count": 262,
+        "equal": true
+      },
+      {
+        "beatRef": "bar1.beat4",
+        "time": 1.5,
+        "count": 297,
+        "equal": true
+      },
+      {
+        "beatRef": "bar2.beat1",
+        "time": 2,
+        "count": 301,
+        "equal": true
+      },
+      {
+        "beatRef": "bar2.beat2",
+        "time": 2.5,
+        "count": 410,
+        "equal": true
+      },
+      {
+        "beatRef": "bar2.beat3",
+        "time": 3,
+        "count": 422,
+        "equal": true
+      },
+      {
+        "beatRef": "bar2.beat4",
+        "time": 3.5,
+        "count": 407,
+        "equal": true
+      },
+      {
+        "beatRef": "bar3.beat1",
+        "time": 4,
+        "count": 355,
+        "equal": true
+      },
+      {
+        "beatRef": "bar3.beat2",
+        "time": 4.5,
+        "count": 242,
+        "equal": true
+      },
+      {
+        "beatRef": "bar3.beat3",
+        "time": 5,
+        "count": 171,
+        "equal": true
+      },
+      {
+        "beatRef": "bar3.beat4",
+        "time": 5.5,
+        "count": 242,
+        "equal": true
+      },
+      {
+        "beatRef": "bar4.beat1",
+        "time": 6,
+        "count": 355,
+        "equal": true
+      },
+      {
+        "beatRef": "bar4.beat2",
+        "time": 6.5,
+        "count": 407,
+        "equal": true
+      },
+      {
+        "beatRef": "bar4.beat3",
+        "time": 7,
+        "count": 422,
+        "equal": true
+      },
+      {
+        "beatRef": "bar4.beat4",
+        "time": 7.5,
+        "count": 410,
+        "equal": true
+      },
+      {
+        "beatRef": "bar5.beat1",
+        "time": 8,
+        "count": 301,
+        "equal": true
+      },
+      {
+        "beatRef": "bar5.beat2",
+        "time": 8.5,
+        "count": 297,
+        "equal": true
+      },
+      {
+        "beatRef": "bar5.beat3",
+        "time": 9,
+        "count": 262,
+        "equal": true
+      },
+      {
+        "beatRef": "bar5.beat4",
+        "time": 9.5,
+        "count": 277,
+        "equal": true
+      },
+      {
+        "beatRef": "bar6.beat1",
+        "time": 10,
+        "count": 243,
+        "equal": true
+      },
+      {
+        "beatRef": "bar6.beat2",
+        "time": 10.5,
+        "count": 277,
+        "equal": true
+      },
+      {
+        "beatRef": "bar6.beat3",
+        "time": 11,
+        "count": 262,
+        "equal": true
+      },
+      {
+        "beatRef": "bar6.beat4",
+        "time": 11.5,
+        "count": 297,
+        "equal": true
+      },
+      {
+        "beatRef": "bar7.beat1",
+        "time": 12,
+        "count": 301,
+        "equal": true
+      },
+      {
+        "beatRef": "bar7.beat2",
+        "time": 12.5,
+        "count": 410,
+        "equal": true
+      },
+      {
+        "beatRef": "bar7.beat3",
+        "time": 13,
+        "count": 422,
+        "equal": true
+      },
+      {
+        "beatRef": "bar7.beat4",
+        "time": 13.5,
+        "count": 407,
+        "equal": true
+      },
+      {
+        "beatRef": "bar8.beat1",
+        "time": 14,
+        "count": 355,
+        "equal": true
+      },
+      {
+        "beatRef": "bar8.beat2",
+        "time": 14.5,
+        "count": 355,
+        "equal": true
+      },
+      {
+        "beatRef": "bar8.beat3",
+        "time": 15,
+        "count": 355,
+        "equal": true
+      },
+      {
+        "beatRef": "bar8.beat4",
+        "time": 15.5,
+        "count": 355,
+        "equal": true
+      },
+      {
+        "beatRef": "bar9.beat1",
+        "time": 16,
+        "count": 355,
+        "equal": true
+      },
+      {
+        "beatRef": "bar9.beat2",
+        "time": 16.5,
+        "count": 355,
+        "equal": true
+      },
+      {
+        "beatRef": "bar9.beat3",
+        "time": 17,
+        "count": 355,
+        "equal": true
+      },
+      {
+        "beatRef": "bar9.beat4",
+        "time": 17.5,
+        "count": 242,
+        "equal": true
+      },
+      {
+        "beatRef": "bar10.beat1",
+        "time": 18,
+        "count": 171,
+        "equal": true
+      },
+      {
+        "beatRef": "bar10.beat2",
+        "time": 18.5,
+        "count": 138,
+        "equal": true
+      },
+      {
+        "beatRef": "bar10.beat3",
+        "time": 19,
+        "count": 129,
+        "equal": true
+      },
+      {
+        "beatRef": "bar10.beat4",
+        "time": 19.5,
+        "count": 133,
+        "equal": true
+      },
+      {
+        "beatRef": "bar11.beat1",
+        "time": 20,
+        "count": 145,
+        "equal": true
+      },
+      {
+        "beatRef": "bar11.beat2",
+        "time": 20.5,
+        "count": 131,
+        "equal": true
+      },
+      {
+        "beatRef": "bar11.beat3",
+        "time": 21,
+        "count": 150,
+        "equal": true
+      },
+      {
+        "beatRef": "bar11.beat4",
+        "time": 21.5,
+        "count": 136,
+        "equal": true
+      },
+      {
+        "beatRef": "bar12.beat1",
+        "time": 22,
+        "count": 135,
+        "equal": true
+      },
+      {
+        "beatRef": "bar12.beat2",
+        "time": 22.5,
+        "count": 146,
+        "equal": true
+      },
+      {
+        "beatRef": "bar12.beat3",
+        "time": 23,
+        "count": 107,
+        "equal": true
+      },
+      {
+        "beatRef": "bar12.beat4",
+        "time": 23.5,
+        "count": 87,
+        "equal": true
+      },
+      {
+        "beatRef": "bar13.beat1",
+        "time": 24,
+        "count": 80,
+        "equal": true
+      }
+    ],
+    "missingBeatCoverage": [],
+    "sameMomentGridParity": {
+      "comparedViews": 25,
+      "mismatchCount": 0
+    },
+    "ok": true
+  },
+  "overlapVerification": {
+    "time": 2.5,
+    "sharedMileage": 2.5,
+    "screenY": 509.97,
+    "forwardId": "OVL-F",
+    "reverseId": "OVL-R",
+    "forwardAudioTime": 2.5002,
+    "reverseAudioTime": 5.5,
+    "counts": {
+      "reference": 28,
+      "segmentIndex": 28,
+      "mergedIndex": 28,
+      "fullScan": 28
+    },
+    "ids": {
+      "reference": [
+        "F-dense1",
+        "F-dense2",
+        "F-dense3",
+        "F-dense4",
+        "F-dense5",
+        "F-e3",
+        "F-e5",
+        "F-e6",
+        "OVL-F",
+        "OVL-R",
+        "Z-down0",
+        "Z-down1",
+        "Z-down2",
+        "Z-down3",
+        "Z-recover3",
+        "Z-recover4",
+        "Z-stop0",
+        "Z-stop1",
+        "Z-stop2",
+        "Z-stop3",
+        "Z-stop4",
+        "Z-tail0",
+        "Z-tail2",
+        "Z-tail3",
+        "Z-tail4",
+        "Z-up3",
+        "Z-up5",
+        "Z-up6"
+      ],
+      "segmentIndex": [
+        "F-dense1",
+        "F-dense2",
+        "F-dense3",
+        "F-dense4",
+        "F-dense5",
+        "F-e3",
+        "F-e5",
+        "F-e6",
+        "OVL-F",
+        "OVL-R",
+        "Z-down0",
+        "Z-down1",
+        "Z-down2",
+        "Z-down3",
+        "Z-recover3",
+        "Z-recover4",
+        "Z-stop0",
+        "Z-stop1",
+        "Z-stop2",
+        "Z-stop3",
+        "Z-stop4",
+        "Z-tail0",
+        "Z-tail2",
+        "Z-tail3",
+        "Z-tail4",
+        "Z-up3",
+        "Z-up5",
+        "Z-up6"
+      ],
+      "mergedIndex": [
+        "F-dense1",
+        "F-dense2",
+        "F-dense3",
+        "F-dense4",
+        "F-dense5",
+        "F-e3",
+        "F-e5",
+        "F-e6",
+        "OVL-F",
+        "OVL-R",
+        "Z-down0",
+        "Z-down1",
+        "Z-down2",
+        "Z-down3",
+        "Z-recover3",
+        "Z-recover4",
+        "Z-stop0",
+        "Z-stop1",
+        "Z-stop2",
+        "Z-stop3",
+        "Z-stop4",
+        "Z-tail0",
+        "Z-tail2",
+        "Z-tail3",
+        "Z-tail4",
+        "Z-up3",
+        "Z-up5",
+        "Z-up6"
+      ],
+      "fullScan": [
+        "F-dense1",
+        "F-dense2",
+        "F-dense3",
+        "F-dense4",
+        "F-dense5",
+        "F-e3",
+        "F-e5",
+        "F-e6",
+        "OVL-F",
+        "OVL-R",
+        "Z-down0",
+        "Z-down1",
+        "Z-down2",
+        "Z-down3",
+        "Z-recover3",
+        "Z-recover4",
+        "Z-stop0",
+        "Z-stop1",
+        "Z-stop2",
+        "Z-stop3",
+        "Z-stop4",
+        "Z-tail0",
+        "Z-tail2",
+        "Z-tail3",
+        "Z-tail4",
+        "Z-up3",
+        "Z-up5",
+        "Z-up6"
+      ]
+    },
+    "bothPresentOnSameScreen": true,
+    "setsAgreeWithFullScan": true,
+    "neighborhoodParity": {
+      "comparedViews": 21,
+      "mismatchCount": 0,
+      "mismatches": []
+    },
+    "replayOverlapClicks": [
+      {
+        "time": 2.499999999999996,
+        "laneId": "F",
+        "y": 509.96999999999997,
+        "targetId": "OVL-F",
+        "candidateIds": [
+          "OVL-F"
+        ]
+      },
+      {
+        "time": 2.499999999999996,
+        "laneId": "Z",
+        "y": 509.96999999999997,
+        "targetId": null,
+        "candidateIds": [
+          "OVL-R",
+          "Z-down2",
+          "Z-recover4"
+        ]
+      }
+    ],
+    "ok": true
+  },
+  "beatRecords": {
+    "chartId": "occluded-fall-01",
+    "bpm": 120,
+    "beatDur": 0.5,
+    "snapshotEvery": 0.5,
+    "clickHitTimes": [
+      {
+        "time": 11.56,
+        "laneId": "Z",
+        "y": 510,
+        "beatRef": "bar6.beat4"
+      },
+      {
+        "time": 12.6,
+        "laneId": "Z",
+        "y": 510,
+        "beatRef": "bar7.beat2"
+      },
+      {
+        "time": 2.5,
+        "laneId": "F",
+        "y": 509.96999999999997,
+        "beatRef": "bar2.beat2"
+      },
+      {
+        "time": 2.5,
+        "laneId": "Z",
+        "y": 509.96999999999997,
+        "beatRef": "bar2.beat2"
+      }
+    ],
+    "judgements": {
+      "perfect": 3,
+      "good": 0,
+      "miss": 66
+    },
+    "recordCount": 37,
+    "records": [
+      {
+        "seq": 0,
+        "time": 0.0167,
+        "viewMiles": 4,
+        "count": 24,
+        "ids": [
+          "F-e5",
+          "Z-down1",
+          "Z-stop0",
+          "Z-stop1",
+          "Z-stop2",
+          "Z-stop3",
+          "Z-stop4",
+          "Z-up5",
+          "OVL-F",
+          "OVL-R",
+          "Z-down2",
+          "Z-recover4",
+          "F-e3",
+          "Z-down3",
+          "Z-recover3",
+          "Z-up3",
+          "F-e1",
+          "Z-down5",
+          "Z-recover1",
+          "Z-up1",
+          "F-e0",
+          "Z-down6",
+          "Z-recover0",
+          "Z-up0"
+        ],
+        "beatIndex": 0,
+        "bar": 1,
+        "beatInBar": 1,
+        "beatRef": "bar1.beat1",
+        "beatTime": 0,
+        "beatNoteIds": []
+      },
+      {
+        "seq": 1,
+        "time": 0.5,
+        "viewMiles": 4,
+        "count": 28,
+        "ids": [
+          "F-e6",
+          "Z-down0",
+          "Z-tail0",
+          "Z-up6",
+          "F-e5",
+          "Z-down1",
+          "Z-stop0",
+          "Z-stop1",
+          "Z-stop2",
+          "Z-stop3",
+          "Z-stop4",
+          "Z-up5",
+          "OVL-F",
+          "OVL-R",
+          "Z-down2",
+          "Z-recover4",
+          "F-e2",
+          "Z-down4",
+          "Z-recover2",
+          "Z-up2",
+          "F-e1",
+          "Z-down5",
+          "Z-recover1",
+          "Z-up1",
+          "F-e0",
+          "Z-down6",
+          "Z-recover0",
+          "Z-up0"
+        ],
+        "beatIndex": 1,
+        "bar": 1,
+        "beatInBar": 2,
+        "beatRef": "bar1.beat2",
+        "beatTime": 0.5,
+        "beatNoteIds": [
+          "F-e0",
+          "Z-up0"
+        ]
+      },
+      {
+        "seq": 2,
+        "time": 1,
+        "viewMiles": 4,
+        "count": 30,
+        "ids": [
+          "F-dense0",
+          "Z-tail1",
+          "F-e6",
+          "Z-down0",
+          "Z-tail0",
+          "Z-up6",
+          "F-e5",
+          "Z-down1",
+          "Z-stop0",
+          "Z-stop1",
+          "Z-stop2",
+          "Z-stop3",
+          "Z-stop4",
+          "Z-up5",
+          "F-e3",
+          "Z-down3",
+          "Z-recover3",
+          "Z-up3",
+          "F-e2",
+          "Z-down4",
+          "Z-recover2",
+          "Z-up2",
+          "F-e1",
+          "Z-down5",
+          "Z-recover1",
+          "Z-up1",
+          "F-e0",
+          "Z-down6",
+          "Z-recover0",
+          "Z-up0"
+        ],
+        "beatIndex": 2,
+        "bar": 1,
+        "beatInBar": 3,
+        "beatRef": "bar1.beat3",
+        "beatTime": 1,
+        "beatNoteIds": [
+          "F-e1",
+          "Z-up1"
+        ]
+      },
+      {
+        "seq": 3,
+        "time": 1.5,
+        "viewMiles": 4,
+        "count": 25,
+        "ids": [
+          "F-dense2",
+          "F-dense1",
+          "Z-tail2",
+          "F-dense0",
+          "Z-tail1",
+          "F-e6",
+          "Z-down0",
+          "Z-tail0",
+          "Z-up6",
+          "OVL-F",
+          "OVL-R",
+          "Z-down2",
+          "Z-recover4",
+          "F-e3",
+          "Z-down3",
+          "Z-recover3",
+          "Z-up3",
+          "F-e2",
+          "Z-down4",
+          "Z-recover2",
+          "Z-up2",
+          "F-e1",
+          "Z-down5",
+          "Z-recover1",
+          "Z-up1"
+        ],
+        "beatIndex": 3,
+        "bar": 1,
+        "beatInBar": 4,
+        "beatRef": "bar1.beat4",
+        "beatTime": 1.5,
+        "beatNoteIds": [
+          "F-e2",
+          "Z-up2"
+        ]
+      },
+      {
+        "seq": 4,
+        "time": 2,
+        "viewMiles": 4,
+        "count": 28,
+        "ids": [
+          "F-dense4",
+          "F-dense3",
+          "Z-tail3",
+          "F-dense2",
+          "F-dense1",
+          "Z-tail2",
+          "F-dense0",
+          "Z-tail1",
+          "F-e5",
+          "Z-down1",
+          "Z-stop0",
+          "Z-stop1",
+          "Z-stop2",
+          "Z-stop3",
+          "Z-stop4",
+          "Z-up5",
+          "OVL-F",
+          "OVL-R",
+          "Z-down2",
+          "Z-recover4",
+          "F-e3",
+          "Z-down3",
+          "Z-recover3",
+          "Z-up3",
+          "F-e2",
+          "Z-down4",
+          "Z-recover2",
+          "Z-up2"
+        ],
+        "beatIndex": 4,
+        "bar": 2,
+        "beatInBar": 1,
+        "beatRef": "bar2.beat1",
+        "beatTime": 2,
+        "beatNoteIds": [
+          "F-e3",
+          "Z-up3"
+        ]
+      },
+      {
+        "seq": 5,
+        "time": 2.5,
+        "viewMiles": 4,
+        "count": 28,
+        "ids": [
+          "F-dense5",
+          "Z-tail4",
+          "F-dense4",
+          "F-dense3",
+          "Z-tail3",
+          "F-dense2",
+          "F-dense1",
+          "Z-tail2",
+          "F-e6",
+          "Z-down0",
+          "Z-tail0",
+          "Z-up6",
+          "F-e5",
+          "Z-down1",
+          "Z-stop0",
+          "Z-stop1",
+          "Z-stop2",
+          "Z-stop3",
+          "Z-stop4",
+          "Z-up5",
+          "OVL-F",
+          "OVL-R",
+          "Z-down2",
+          "Z-recover4",
+          "F-e3",
+          "Z-down3",
+          "Z-recover3",
+          "Z-up3"
+        ],
+        "beatIndex": 5,
+        "bar": 2,
+        "beatInBar": 2,
+        "beatRef": "bar2.beat2",
+        "beatTime": 2.5,
+        "beatNoteIds": [
+          "OVL-F"
+        ]
+      },
+      {
+        "seq": 6,
+        "time": 3,
+        "viewMiles": 4,
+        "count": 26,
+        "ids": [
+          "F-dense7",
+          "Z-tail5",
+          "F-dense6",
+          "F-dense5",
+          "Z-tail4",
+          "F-dense4",
+          "F-dense3",
+          "Z-tail3",
+          "F-dense0",
+          "Z-tail1",
+          "F-e6",
+          "Z-down0",
+          "Z-tail0",
+          "Z-up6",
+          "F-e5",
+          "Z-down1",
+          "Z-stop0",
+          "Z-stop1",
+          "Z-stop2",
+          "Z-stop3",
+          "Z-stop4",
+          "Z-up5",
+          "OVL-F",
+          "OVL-R",
+          "Z-down2",
+          "Z-recover4"
+        ],
+        "beatIndex": 6,
+        "bar": 2,
+        "beatInBar": 3,
+        "beatRef": "bar2.beat3",
+        "beatTime": 3,
+        "beatNoteIds": [
+          "F-e5",
+          "Z-up5"
+        ]
+      },
+      {
+        "seq": 7,
+        "time": 3.5,
+        "viewMiles": 4,
+        "count": 25,
+        "ids": [
+          "F-dense9",
+          "F-dense8",
+          "Z-tail6",
+          "F-dense7",
+          "Z-tail5",
+          "F-dense6",
+          "F-dense5",
+          "Z-tail4",
+          "F-dense2",
+          "F-dense1",
+          "Z-tail2",
+          "F-dense0",
+          "Z-tail1",
+          "F-e6",
+          "Z-down0",
+          "Z-tail0",
+          "Z-up6",
+          "F-e5",
+          "Z-down1",
+          "Z-stop0",
+          "Z-stop1",
+          "Z-stop2",
+          "Z-stop3",
+          "Z-stop4",
+          "Z-up5"
+        ],
+        "beatIndex": 7,
+        "bar": 2,
+        "beatInBar": 4,
+        "beatRef": "bar2.beat4",
+        "beatTime": 3.5,
+        "beatNoteIds": [
+          "F-e6",
+          "Z-up6"
+        ]
+      },
+      {
+        "seq": 8,
+        "time": 4,
+        "viewMiles": 4,
+        "count": 18,
+        "ids": [
+          "F-dense10",
+          "F-dense9",
+          "F-dense8",
+          "Z-tail6",
+          "F-dense7",
+          "Z-tail5",
+          "F-dense6",
+          "F-dense3",
+          "Z-tail3",
+          "F-dense2",
+          "F-dense1",
+          "Z-tail2",
+          "F-dense0",
+          "Z-tail1",
+          "F-e6",
+          "Z-down0",
+          "Z-tail0",
+          "Z-up6"
+        ],
+        "beatIndex": 8,
+        "bar": 3,
+        "beatInBar": 1,
+        "beatRef": "bar3.beat1",
+        "beatTime": 4,
+        "beatNoteIds": [
+          "F-dense0"
+        ]
+      },
+      {
+        "seq": 9,
+        "time": 4.5,
+        "viewMiles": 4,
+        "count": 25,
+        "ids": [
+          "F-dense9",
+          "F-dense8",
+          "Z-tail6",
+          "F-dense7",
+          "Z-tail5",
+          "F-dense6",
+          "F-dense5",
+          "Z-tail4",
+          "F-dense2",
+          "F-dense1",
+          "Z-tail2",
+          "F-dense0",
+          "Z-tail1",
+          "F-e6",
+          "Z-down0",
+          "Z-tail0",
+          "Z-up6",
+          "F-e5",
+          "Z-down1",
+          "Z-stop0",
+          "Z-stop1",
+          "Z-stop2",
+          "Z-stop3",
+          "Z-stop4",
+          "Z-up5"
+        ],
+        "beatIndex": 9,
+        "bar": 3,
+        "beatInBar": 2,
+        "beatRef": "bar3.beat2",
+        "beatTime": 4.5,
+        "beatNoteIds": [
+          "F-dense1",
+          "F-dense2",
+          "Z-down0"
+        ]
+      },
+      {
+        "seq": 10,
+        "time": 5,
+        "viewMiles": 4,
+        "count": 26,
+        "ids": [
+          "F-dense7",
+          "Z-tail5",
+          "F-dense6",
+          "F-dense5",
+          "Z-tail4",
+          "F-dense4",
+          "F-dense3",
+          "Z-tail3",
+          "F-dense0",
+          "Z-tail1",
+          "F-e6",
+          "Z-down0",
+          "Z-tail0",
+          "Z-up6",
+          "F-e5",
+          "Z-down1",
+          "Z-stop0",
+          "Z-stop1",
+          "Z-stop2",
+          "Z-stop3",
+          "Z-stop4",
+          "Z-up5",
+          "OVL-F",
+          "OVL-R",
+          "Z-down2",
+          "Z-recover4"
+        ],
+        "beatIndex": 10,
+        "bar": 3,
+        "beatInBar": 3,
+        "beatRef": "bar3.beat3",
+        "beatTime": 5,
+        "beatNoteIds": [
+          "F-dense3",
+          "F-dense4",
+          "Z-down1"
+        ]
+      },
+      {
+        "seq": 11,
+        "time": 5.5,
+        "viewMiles": 4,
+        "count": 28,
+        "ids": [
+          "F-dense5",
+          "Z-tail4",
+          "F-dense4",
+          "F-dense3",
+          "Z-tail3",
+          "F-dense2",
+          "F-dense1",
+          "Z-tail2",
+          "F-e6",
+          "Z-down0",
+          "Z-tail0",
+          "Z-up6",
+          "F-e5",
+          "Z-down1",
+          "Z-stop0",
+          "Z-stop1",
+          "Z-stop2",
+          "Z-stop3",
+          "Z-stop4",
+          "Z-up5",
+          "OVL-F",
+          "OVL-R",
+          "Z-down2",
+          "Z-recover4",
+          "F-e3",
+          "Z-down3",
+          "Z-recover3",
+          "Z-up3"
+        ],
+        "beatIndex": 11,
+        "bar": 3,
+        "beatInBar": 4,
+        "beatRef": "bar3.beat4",
+        "beatTime": 5.5,
+        "beatNoteIds": [
+          "F-dense5",
+          "Z-down2",
+          "OVL-R"
+        ]
+      },
+      {
+        "seq": 12,
+        "time": 6,
+        "viewMiles": 2.5,
+        "count": 13,
+        "ids": [
+          "Z-tail1",
+          "F-e6",
+          "Z-down0",
+          "Z-tail0",
+          "Z-up6",
+          "OVL-F",
+          "OVL-R",
+          "Z-down2",
+          "Z-recover4",
+          "F-e3",
+          "Z-down3",
+          "Z-recover3",
+          "Z-up3"
+        ],
+        "beatIndex": 12,
+        "bar": 4,
+        "beatInBar": 1,
+        "beatRef": "bar4.beat1",
+        "beatTime": 6,
+        "beatNoteIds": [
+          "F-dense6",
+          "F-dense7",
+          "Z-down3"
+        ]
+      },
+      {
+        "seq": 13,
+        "time": 6.5,
+        "viewMiles": 2.5,
+        "count": 20,
+        "ids": [
+          "F-e6",
+          "Z-down0",
+          "Z-tail0",
+          "Z-up6",
+          "F-e5",
+          "Z-down1",
+          "Z-stop0",
+          "Z-stop1",
+          "Z-stop2",
+          "Z-stop3",
+          "Z-stop4",
+          "Z-up5",
+          "F-e3",
+          "Z-down3",
+          "Z-recover3",
+          "Z-up3",
+          "F-e2",
+          "Z-down4",
+          "Z-recover2",
+          "Z-up2"
+        ],
+        "beatIndex": 13,
+        "bar": 4,
+        "beatInBar": 2,
+        "beatRef": "bar4.beat2",
+        "beatTime": 6.5,
+        "beatNoteIds": [
+          "F-dense8",
+          "F-dense9",
+          "Z-down4"
+        ]
+      },
+      {
+        "seq": 14,
+        "time": 7,
+        "viewMiles": 2.5,
+        "count": 20,
+        "ids": [
+          "F-e5",
+          "Z-down1",
+          "Z-stop0",
+          "Z-stop1",
+          "Z-stop2",
+          "Z-stop3",
+          "Z-stop4",
+          "Z-up5",
+          "OVL-F",
+          "OVL-R",
+          "Z-down2",
+          "Z-recover4",
+          "F-e2",
+          "Z-down4",
+          "Z-recover2",
+          "Z-up2",
+          "F-e1",
+          "Z-down5",
+          "Z-recover1",
+          "Z-up1"
+        ],
+        "beatIndex": 14,
+        "bar": 4,
+        "beatInBar": 3,
+        "beatRef": "bar4.beat3",
+        "beatTime": 7,
+        "beatNoteIds": [
+          "F-dense10",
+          "Z-down5"
+        ]
+      },
+      {
+        "seq": 15,
+        "time": 7.5,
+        "viewMiles": 6,
+        "count": 33,
+        "ids": [
+          "Z-tail4",
+          "F-dense4",
+          "F-dense3",
+          "Z-tail3",
+          "F-dense2",
+          "F-dense1",
+          "Z-tail2",
+          "F-dense0",
+          "Z-tail1",
+          "F-e6",
+          "Z-down0",
+          "Z-tail0",
+          "Z-up6",
+          "OVL-F",
+          "OVL-R",
+          "Z-down2",
+          "Z-recover4",
+          "F-e3",
+          "Z-down3",
+          "Z-recover3",
+          "Z-up3",
+          "F-e2",
+          "Z-down4",
+          "Z-recover2",
+          "Z-up2",
+          "F-e1",
+          "Z-down5",
+          "Z-recover1",
+          "Z-up1",
+          "F-e0",
+          "Z-down6",
+          "Z-recover0",
+          "Z-up0"
+        ],
+        "beatIndex": 15,
+        "bar": 4,
+        "beatInBar": 4,
+        "beatRef": "bar4.beat4",
+        "beatTime": 7.5,
+        "beatNoteIds": [
+          "F-dense11",
+          "F-dense12",
+          "Z-down6"
+        ]
+      },
+      {
+        "seq": 16,
+        "time": 8,
+        "viewMiles": 6,
+        "count": 35,
+        "ids": [
+          "F-dense3",
+          "Z-tail3",
+          "F-dense2",
+          "F-dense1",
+          "Z-tail2",
+          "F-dense0",
+          "Z-tail1",
+          "F-e6",
+          "Z-down0",
+          "Z-tail0",
+          "Z-up6",
+          "F-e5",
+          "Z-down1",
+          "Z-stop0",
+          "Z-stop1",
+          "Z-stop2",
+          "Z-stop3",
+          "Z-stop4",
+          "Z-up5",
+          "F-e3",
+          "Z-down3",
+          "Z-recover3",
+          "Z-up3",
+          "F-e2",
+          "Z-down4",
+          "Z-recover2",
+          "Z-up2",
+          "F-e1",
+          "Z-down5",
+          "Z-recover1",
+          "Z-up1",
+          "F-e0",
+          "Z-down6",
+          "Z-recover0",
+          "Z-up0"
+        ],
+        "beatIndex": 16,
+        "bar": 5,
+        "beatInBar": 1,
+        "beatRef": "bar5.beat1",
+        "beatTime": 8,
+        "beatNoteIds": []
+      },
+      {
+        "seq": 17,
+        "time": 8.5,
+        "viewMiles": 6,
+        "count": 33,
+        "ids": [
+          "Z-tail4",
+          "F-dense4",
+          "F-dense3",
+          "Z-tail3",
+          "F-dense2",
+          "F-dense1",
+          "Z-tail2",
+          "F-dense0",
+          "Z-tail1",
+          "F-e6",
+          "Z-down0",
+          "Z-tail0",
+          "Z-up6",
+          "OVL-F",
+          "OVL-R",
+          "Z-down2",
+          "Z-recover4",
+          "F-e3",
+          "Z-down3",
+          "Z-recover3",
+          "Z-up3",
+          "F-e2",
+          "Z-down4",
+          "Z-recover2",
+          "Z-up2",
+          "F-e1",
+          "Z-down5",
+          "Z-recover1",
+          "Z-up1",
+          "F-e0",
+          "Z-down6",
+          "Z-recover0",
+          "Z-up0"
+        ],
+        "beatIndex": 17,
+        "bar": 5,
+        "beatInBar": 2,
+        "beatRef": "bar5.beat2",
+        "beatTime": 8.5,
+        "beatNoteIds": [
+          "F-mid0",
+          "Z-recover0"
+        ]
+      },
+      {
+        "seq": 18,
+        "time": 9,
+        "viewMiles": 6,
+        "count": 40,
+        "ids": [
+          "Z-tail5",
+          "F-dense6",
+          "F-dense5",
+          "Z-tail4",
+          "F-dense4",
+          "F-dense3",
+          "Z-tail3",
+          "F-dense2",
+          "F-dense1",
+          "Z-tail2",
+          "F-dense0",
+          "Z-tail1",
+          "F-e5",
+          "Z-down1",
+          "Z-stop0",
+          "Z-stop1",
+          "Z-stop2",
+          "Z-stop3",
+          "Z-stop4",
+          "Z-up5",
+          "OVL-F",
+          "OVL-R",
+          "Z-down2",
+          "Z-recover4",
+          "F-e3",
+          "Z-down3",
+          "Z-recover3",
+          "Z-up3",
+          "F-e2",
+          "Z-down4",
+          "Z-recover2",
+          "Z-up2",
+          "F-e1",
+          "Z-down5",
+          "Z-recover1",
+          "Z-up1",
+          "F-e0",
+          "Z-down6",
+          "Z-recover0",
+          "Z-up0"
+        ],
+        "beatIndex": 18,
+        "bar": 5,
+        "beatInBar": 3,
+        "beatRef": "bar5.beat3",
+        "beatTime": 9,
+        "beatNoteIds": [
+          "F-mid1",
+          "Z-recover1"
+        ]
+      },
+      {
+        "seq": 19,
+        "time": 9.5,
+        "viewMiles": 6,
+        "count": 41,
+        "ids": [
+          "F-dense8",
+          "Z-tail6",
+          "F-dense7",
+          "Z-tail5",
+          "F-dense6",
+          "F-dense5",
+          "Z-tail4",
+          "F-dense4",
+          "F-dense3",
+          "Z-tail3",
+          "F-dense2",
+          "F-dense1",
+          "Z-tail2",
+          "F-e6",
+          "Z-down0",
+          "Z-tail0",
+          "Z-up6",
+          "F-e5",
+          "Z-down1",
+          "Z-stop0",
+          "Z-stop1",
+          "Z-stop2",
+          "Z-stop3",
+          "Z-stop4",
+          "Z-up5",
+          "OVL-F",
+          "OVL-R",
+          "Z-down2",
+          "Z-recover4",
+          "F-e3",
+          "Z-down3",
+          "Z-recover3",
+          "Z-up3",
+          "F-e2",
+          "Z-down4",
+          "Z-recover2",
+          "Z-up2",
+          "F-e1",
+          "Z-down5",
+          "Z-recover1",
+          "Z-up1"
+        ],
+        "beatIndex": 19,
+        "bar": 5,
+        "beatInBar": 4,
+        "beatRef": "bar5.beat4",
+        "beatTime": 9.5,
+        "beatNoteIds": [
+          "F-mid2",
+          "Z-recover2"
+        ]
+      },
+      {
+        "seq": 20,
+        "time": 10,
+        "viewMiles": 6,
+        "count": 36,
+        "ids": [
+          "F-dense9",
+          "F-dense8",
+          "Z-tail6",
+          "F-dense7",
+          "Z-tail5",
+          "F-dense6",
+          "F-dense5",
+          "Z-tail4",
+          "F-dense4",
+          "F-dense3",
+          "Z-tail3",
+          "Z-tail1",
+          "F-e6",
+          "Z-down0",
+          "Z-tail0",
+          "Z-up6",
+          "F-e5",
+          "Z-down1",
+          "Z-stop0",
+          "Z-stop1",
+          "Z-stop2",
+          "Z-stop3",
+          "Z-stop4",
+          "Z-up5",
+          "OVL-F",
+          "OVL-R",
+          "Z-down2",
+          "Z-recover4",
+          "F-e3",
+          "Z-down3",
+          "Z-recover3",
+          "Z-up3",
+          "F-e2",
+          "Z-down4",
+          "Z-recover2",
+          "Z-up2"
+        ],
+        "beatIndex": 20,
+        "bar": 6,
+        "beatInBar": 1,
+        "beatRef": "bar6.beat1",
+        "beatTime": 10,
+        "beatNoteIds": [
+          "F-mid3",
+          "Z-recover3"
+        ]
+      },
+      {
+        "seq": 21,
+        "time": 10.5,
+        "viewMiles": 6,
+        "count": 34,
+        "ids": [
+          "F-dense11",
+          "F-dense10",
+          "F-dense9",
+          "F-dense8",
+          "Z-tail6",
+          "F-dense7",
+          "Z-tail5",
+          "F-dense6",
+          "F-dense5",
+          "Z-tail4",
+          "F-dense1",
+          "Z-tail2",
+          "F-dense0",
+          "Z-tail1",
+          "F-e6",
+          "Z-down0",
+          "Z-tail0",
+          "Z-up6",
+          "F-e5",
+          "Z-down1",
+          "Z-stop0",
+          "Z-stop1",
+          "Z-stop2",
+          "Z-stop3",
+          "Z-stop4",
+          "Z-up5",
+          "OVL-F",
+          "OVL-R",
+          "Z-down2",
+          "Z-recover4",
+          "F-e3",
+          "Z-down3",
+          "Z-recover3",
+          "Z-up3"
+        ],
+        "beatIndex": 21,
+        "bar": 6,
+        "beatInBar": 2,
+        "beatRef": "bar6.beat2",
+        "beatTime": 10.5,
+        "beatNoteIds": [
+          "F-mid4",
+          "Z-recover4"
+        ]
+      },
+      {
+        "seq": 22,
+        "time": 11,
+        "viewMiles": 6,
+        "count": 31,
+        "ids": [
+          "F-dense12",
+          "F-dense11",
+          "F-dense10",
+          "F-dense9",
+          "F-dense8",
+          "Z-tail6",
+          "F-dense7",
+          "Z-tail5",
+          "F-dense6",
+          "Z-tail3",
+          "F-dense2",
+          "F-dense1",
+          "Z-tail2",
+          "F-dense0",
+          "Z-tail1",
+          "F-e6",
+          "Z-down0",
+          "Z-tail0",
+          "Z-up6",
+          "F-e5",
+          "Z-down1",
+          "Z-stop0",
+          "Z-stop1",
+          "Z-stop2",
+          "Z-stop3",
+          "Z-stop4",
+          "Z-up5",
+          "OVL-F",
+          "OVL-R",
+          "Z-down2",
+          "Z-recover4"
+        ],
+        "beatIndex": 22,
+        "bar": 6,
+        "beatInBar": 3,
+        "beatRef": "bar6.beat3",
+        "beatTime": 11,
+        "beatNoteIds": [
+          "F-stop0"
+        ]
+      },
+      {
+        "seq": 23,
+        "time": 11.5133,
+        "viewMiles": 6,
+        "count": 31,
+        "ids": [
+          "F-dense12",
+          "F-dense11",
+          "F-dense10",
+          "F-dense9",
+          "F-dense8",
+          "Z-tail6",
+          "F-dense7",
+          "Z-tail5",
+          "F-dense6",
+          "Z-tail3",
+          "F-dense2",
+          "F-dense1",
+          "Z-tail2",
+          "F-dense0",
+          "Z-tail1",
+          "F-e6",
+          "Z-down0",
+          "Z-tail0",
+          "Z-up6",
+          "F-e5",
+          "Z-down1",
+          "Z-stop0",
+          "Z-stop1",
+          "Z-stop2",
+          "Z-stop3",
+          "Z-stop4",
+          "Z-up5",
+          "OVL-F",
+          "OVL-R",
+          "Z-down2",
+          "Z-recover4"
+        ],
+        "beatIndex": 23,
+        "bar": 6,
+        "beatInBar": 4,
+        "beatRef": "bar6.beat4",
+        "beatTime": 11.5,
+        "beatNoteIds": [
+          "F-stop1",
+          "Z-stop0"
+        ]
+      },
+      {
+        "seq": 24,
+        "time": 12.0267,
+        "viewMiles": 6,
+        "count": 31,
+        "ids": [
+          "F-dense12",
+          "F-dense11",
+          "F-dense10",
+          "F-dense9",
+          "F-dense8",
+          "Z-tail6",
+          "F-dense7",
+          "Z-tail5",
+          "F-dense6",
+          "Z-tail3",
+          "F-dense2",
+          "F-dense1",
+          "Z-tail2",
+          "F-dense0",
+          "Z-tail1",
+          "F-e6",
+          "Z-down0",
+          "Z-tail0",
+          "Z-up6",
+          "F-e5",
+          "Z-down1",
+          "Z-stop0",
+          "Z-stop1",
+          "Z-stop2",
+          "Z-stop3",
+          "Z-stop4",
+          "Z-up5",
+          "OVL-F",
+          "OVL-R",
+          "Z-down2",
+          "Z-recover4"
+        ],
+        "beatIndex": 24,
+        "bar": 7,
+        "beatInBar": 1,
+        "beatRef": "bar7.beat1",
+        "beatTime": 12,
+        "beatNoteIds": [
+          "F-stop2",
+          "Z-stop1"
+        ]
+      },
+      {
+        "seq": 25,
+        "time": 12.5033,
+        "viewMiles": 6,
+        "count": 31,
+        "ids": [
+          "F-dense12",
+          "F-dense11",
+          "F-dense10",
+          "F-dense9",
+          "F-dense8",
+          "Z-tail6",
+          "F-dense7",
+          "Z-tail5",
+          "F-dense6",
+          "Z-tail3",
+          "F-dense2",
+          "F-dense1",
+          "Z-tail2",
+          "F-dense0",
+          "Z-tail1",
+          "F-e6",
+          "Z-down0",
+          "Z-tail0",
+          "Z-up6",
+          "F-e5",
+          "Z-down1",
+          "Z-stop0",
+          "Z-stop1",
+          "Z-stop2",
+          "Z-stop3",
+          "Z-stop4",
+          "Z-up5",
+          "OVL-F",
+          "OVL-R",
+          "Z-down2",
+          "Z-recover4"
+        ],
+        "beatIndex": 25,
+        "bar": 7,
+        "beatInBar": 2,
+        "beatRef": "bar7.beat2",
+        "beatTime": 12.5,
+        "beatNoteIds": [
+          "F-stop3",
+          "Z-stop2"
+        ]
+      },
+      {
+        "seq": 26,
+        "time": 13.0167,
+        "viewMiles": 6,
+        "count": 31,
+        "ids": [
+          "F-dense12",
+          "F-dense11",
+          "F-dense10",
+          "F-dense9",
+          "F-dense8",
+          "Z-tail6",
+          "F-dense7",
+          "Z-tail5",
+          "F-dense6",
+          "Z-tail3",
+          "F-dense2",
+          "F-dense1",
+          "Z-tail2",
+          "F-dense0",
+          "Z-tail1",
+          "F-e6",
+          "Z-down0",
+          "Z-tail0",
+          "Z-up6",
+          "F-e5",
+          "Z-down1",
+          "Z-stop0",
+          "Z-stop1",
+          "Z-stop2",
+          "Z-stop3",
+          "Z-stop4",
+          "Z-up5",
+          "OVL-F",
+          "OVL-R",
+          "Z-down2",
+          "Z-recover4"
+        ],
+        "beatIndex": 26,
+        "bar": 7,
+        "beatInBar": 3,
+        "beatRef": "bar7.beat3",
+        "beatTime": 13,
+        "beatNoteIds": [
+          "F-stop4",
+          "Z-stop3"
+        ]
+      },
+      {
+        "seq": 27,
+        "time": 13.53,
+        "viewMiles": 6,
+        "count": 31,
+        "ids": [
+          "F-dense12",
+          "F-dense11",
+          "F-dense10",
+          "F-dense9",
+          "F-dense8",
+          "Z-tail6",
+          "F-dense7",
+          "Z-tail5",
+          "F-dense6",
+          "Z-tail3",
+          "F-dense2",
+          "F-dense1",
+          "Z-tail2",
+          "F-dense0",
+          "Z-tail1",
+          "F-e6",
+          "Z-down0",
+          "Z-tail0",
+          "Z-up6",
+          "F-e5",
+          "Z-down1",
+          "Z-stop0",
+          "Z-stop1",
+          "Z-stop2",
+          "Z-stop3",
+          "Z-stop4",
+          "Z-up5",
+          "OVL-F",
+          "OVL-R",
+          "Z-down2",
+          "Z-recover4"
+        ],
+        "beatIndex": 27,
+        "bar": 7,
+        "beatInBar": 4,
+        "beatRef": "bar7.beat4",
+        "beatTime": 13.5,
+        "beatNoteIds": [
+          "F-stop5",
+          "Z-stop4"
+        ]
+      },
+      {
+        "seq": 28,
+        "time": 14.0067,
+        "viewMiles": 6,
+        "count": 32,
+        "ids": [
+          "F-dense12",
+          "F-dense11",
+          "F-dense10",
+          "F-dense9",
+          "F-dense8",
+          "Z-tail6",
+          "F-dense7",
+          "Z-tail5",
+          "F-dense6",
+          "F-dense3",
+          "Z-tail3",
+          "F-dense2",
+          "F-dense1",
+          "Z-tail2",
+          "F-dense0",
+          "Z-tail1",
+          "F-e6",
+          "Z-down0",
+          "Z-tail0",
+          "Z-up6",
+          "F-e5",
+          "Z-down1",
+          "Z-stop0",
+          "Z-stop1",
+          "Z-stop2",
+          "Z-stop3",
+          "Z-stop4",
+          "Z-up5",
+          "OVL-F",
+          "OVL-R",
+          "Z-down2",
+          "Z-recover4"
+        ],
+        "beatIndex": 28,
+        "bar": 8,
+        "beatInBar": 1,
+        "beatRef": "bar8.beat1",
+        "beatTime": 14,
+        "beatNoteIds": []
+      },
+      {
+        "seq": 29,
+        "time": 14.52,
+        "viewMiles": 6,
+        "count": 28,
+        "ids": [
+          "F-mid0",
+          "F-dense12",
+          "F-dense11",
+          "F-dense10",
+          "F-dense9",
+          "F-dense8",
+          "Z-tail6",
+          "Z-tail4",
+          "F-dense4",
+          "F-dense3",
+          "Z-tail3",
+          "F-dense2",
+          "F-dense1",
+          "Z-tail2",
+          "F-dense0",
+          "Z-tail1",
+          "F-e6",
+          "Z-down0",
+          "Z-tail0",
+          "Z-up6",
+          "F-e5",
+          "Z-down1",
+          "Z-stop0",
+          "Z-stop1",
+          "Z-stop2",
+          "Z-stop3",
+          "Z-stop4",
+          "Z-up5"
+        ],
+        "beatIndex": 29,
+        "bar": 8,
+        "beatInBar": 2,
+        "beatRef": "bar8.beat2",
+        "beatTime": 14.5,
+        "beatNoteIds": [
+          "F-tail0",
+          "Z-tail0"
+        ]
+      },
+      {
+        "seq": 30,
+        "time": 15.0333,
+        "viewMiles": 6,
+        "count": 21,
+        "ids": [
+          "F-mid1",
+          "F-mid0",
+          "F-dense12",
+          "F-dense11",
+          "F-dense10",
+          "Z-tail5",
+          "F-dense6",
+          "F-dense5",
+          "Z-tail4",
+          "F-dense4",
+          "F-dense3",
+          "Z-tail3",
+          "F-dense2",
+          "F-dense1",
+          "Z-tail2",
+          "F-dense0",
+          "Z-tail1",
+          "F-e6",
+          "Z-down0",
+          "Z-tail0",
+          "Z-up6"
+        ],
+        "beatIndex": 30,
+        "bar": 8,
+        "beatInBar": 3,
+        "beatRef": "bar8.beat3",
+        "beatTime": 15,
+        "beatNoteIds": [
+          "F-tail1",
+          "Z-tail1"
+        ]
+      },
+      {
+        "seq": 31,
+        "time": 15.51,
+        "viewMiles": 6,
+        "count": 20,
+        "ids": [
+          "F-mid2",
+          "F-mid1",
+          "F-mid0",
+          "F-dense12",
+          "F-dense11",
+          "F-dense8",
+          "Z-tail6",
+          "F-dense7",
+          "Z-tail5",
+          "F-dense6",
+          "F-dense5",
+          "Z-tail4",
+          "F-dense4",
+          "F-dense3",
+          "Z-tail3",
+          "F-dense2",
+          "F-dense1",
+          "Z-tail2",
+          "F-dense0",
+          "Z-tail1"
+        ],
+        "beatIndex": 31,
+        "bar": 8,
+        "beatInBar": 4,
+        "beatRef": "bar8.beat4",
+        "beatTime": 15.5,
+        "beatNoteIds": [
+          "F-tail2",
+          "Z-tail2"
+        ]
+      },
+      {
+        "seq": 32,
+        "time": 16.0233,
+        "viewMiles": 6,
+        "count": 19,
+        "ids": [
+          "F-mid3",
+          "F-mid2",
+          "F-mid1",
+          "F-mid0",
+          "F-dense9",
+          "F-dense8",
+          "Z-tail6",
+          "F-dense7",
+          "Z-tail5",
+          "F-dense6",
+          "F-dense5",
+          "Z-tail4",
+          "F-dense4",
+          "F-dense3",
+          "Z-tail3",
+          "F-dense2",
+          "F-dense1",
+          "Z-tail2",
+          "F-dense0"
+        ],
+        "beatIndex": 32,
+        "bar": 9,
+        "beatInBar": 1,
+        "beatRef": "bar9.beat1",
+        "beatTime": 16,
+        "beatNoteIds": [
+          "F-tail3",
+          "Z-tail3"
+        ]
+      },
+      {
+        "seq": 33,
+        "time": 16.5,
+        "viewMiles": 6,
+        "count": 19,
+        "ids": [
+          "F-mid4",
+          "F-mid3",
+          "F-mid2",
+          "F-mid1",
+          "F-mid0",
+          "F-dense11",
+          "F-dense10",
+          "F-dense9",
+          "F-dense8",
+          "Z-tail6",
+          "F-dense7",
+          "Z-tail5",
+          "F-dense6",
+          "F-dense5",
+          "Z-tail4",
+          "F-dense4",
+          "F-dense3",
+          "Z-tail3",
+          "F-dense2"
+        ],
+        "beatIndex": 33,
+        "bar": 9,
+        "beatInBar": 2,
+        "beatRef": "bar9.beat2",
+        "beatTime": 16.5,
+        "beatNoteIds": [
+          "F-tail4",
+          "Z-tail4"
+        ]
+      },
+      {
+        "seq": 34,
+        "time": 17.0133,
+        "viewMiles": 6,
+        "count": 16,
+        "ids": [
+          "F-mid4",
+          "F-mid3",
+          "F-mid2",
+          "F-mid1",
+          "F-dense12",
+          "F-dense11",
+          "F-dense10",
+          "F-dense9",
+          "F-dense8",
+          "Z-tail6",
+          "F-dense7",
+          "Z-tail5",
+          "F-dense6",
+          "F-dense5",
+          "Z-tail4",
+          "F-dense4"
+        ],
+        "beatIndex": 34,
+        "bar": 9,
+        "beatInBar": 3,
+        "beatRef": "bar9.beat3",
+        "beatTime": 17,
+        "beatNoteIds": [
+          "F-tail5",
+          "Z-tail5"
+        ]
+      },
+      {
+        "seq": 35,
+        "time": 17.5267,
+        "viewMiles": 6,
+        "count": 15,
+        "ids": [
+          "F-stop0",
+          "F-mid4",
+          "F-mid3",
+          "F-mid2",
+          "F-mid0",
+          "F-dense12",
+          "F-dense11",
+          "F-dense10",
+          "F-dense9",
+          "F-dense8",
+          "Z-tail6",
+          "F-dense7",
+          "Z-tail5",
+          "F-dense6",
+          "F-dense5"
+        ],
+        "beatIndex": 35,
+        "bar": 9,
+        "beatInBar": 4,
+        "beatRef": "bar9.beat4",
+        "beatTime": 17.5,
+        "beatNoteIds": [
+          "F-tail6",
+          "Z-tail6"
+        ]
+      },
+      {
+        "seq": 36,
+        "time": 18,
+        "viewMiles": 6,
+        "count": 13,
+        "ids": [
+          "F-stop1",
+          "F-stop0",
+          "F-mid4",
+          "F-mid3",
+          "F-mid1",
+          "F-mid0",
+          "F-dense12",
+          "F-dense11",
+          "F-dense10",
+          "F-dense9",
+          "F-dense8",
+          "Z-tail6",
+          "F-dense7"
+        ],
+        "beatIndex": 36,
+        "bar": 10,
+        "beatInBar": 1,
+        "beatRef": "bar10.beat1",
+        "beatTime": 18,
+        "beatNoteIds": []
+      }
+    ]
+  },
+  "scale": {
+    "rows": [
+      {
+        "targetNoteCount": 64,
+        "actualNoteCount": 66,
+        "viewCount": 25,
+        "rounds": 24,
+        "strategies": {
+          "reference": {
+            "medianMs": 0.457,
+            "meanMs": 0.4533,
+            "minMs": 0.1863,
+            "maxMs": 0.8584,
+            "medianUsPerQuery": 18.28,
+            "opsPerGrid": {
+              "intervalComputations": 50,
+              "noteFilterScans": 3300,
+              "notesExamined": 1650,
+              "intervalComparisons": 2264,
+              "clippedByTime": 1205,
+              "occluderChecks": 445,
+              "visibleNotes": 398,
+              "clippedByOccluder": 47
+            }
+          },
+          "segment": {
+            "medianMs": 0.2534,
+            "meanMs": 0.2753,
+            "minMs": 0.2211,
+            "maxMs": 0.4327,
+            "medianUsPerQuery": 10.136,
+            "opsPerGrid": {
+              "segmentEvaluations": 225,
+              "timeRangeCount": 131,
+              "binarySearchComparisons": 1368,
+              "notesFetched": 445,
+              "candidateNotes": 445,
+              "occluderChecks": 445,
+              "visibleNotes": 398,
+              "clippedByOccluder": 47
+            }
+          },
+          "merged": {
+            "medianMs": 0.0998,
+            "meanMs": 0.1375,
+            "minMs": 0.0923,
+            "maxMs": 0.3095,
+            "medianUsPerQuery": 3.992,
+            "opsPerGrid": {
+              "mergedRangeQueries": 50,
+              "timeRangeCount": 72,
+              "binarySearchComparisons": 748,
+              "notesFetched": 445,
+              "candidateNotes": 445,
+              "occluderChecks": 445,
+              "visibleNotes": 398,
+              "clippedByOccluder": 47
+            }
+          }
+        },
+        "parityMismatches": 0,
+        "countsAtMid": {
+          "reference": 17,
+          "segment": 17,
+          "merged": 17,
+          "fullScan": 17
+        },
+        "countsAgree": true
+      },
+      {
+        "targetNoteCount": 1000,
+        "actualNoteCount": 1002,
+        "viewCount": 25,
+        "rounds": 24,
+        "strategies": {
+          "reference": {
+            "medianMs": 2.4205,
+            "meanMs": 2.4417,
+            "minMs": 2.3436,
+            "maxMs": 2.956,
+            "medianUsPerQuery": 96.82,
+            "opsPerGrid": {
+              "intervalComputations": 50,
+              "noteFilterScans": 50100,
+              "notesExamined": 25050,
+              "intervalComparisons": 33570,
+              "clippedByTime": 18044,
+              "occluderChecks": 7006,
+              "visibleNotes": 6150,
+              "clippedByOccluder": 856
+            }
+          },
+          "segment": {
+            "medianMs": 1.2143,
+            "meanMs": 1.2428,
+            "minMs": 1.1814,
+            "maxMs": 1.3932,
+            "medianUsPerQuery": 48.572,
+            "opsPerGrid": {
+              "segmentEvaluations": 225,
+              "timeRangeCount": 131,
+              "binarySearchComparisons": 2342,
+              "notesFetched": 7006,
+              "candidateNotes": 7006,
+              "occluderChecks": 7006,
+              "visibleNotes": 6150,
+              "clippedByOccluder": 856
+            }
+          },
+          "merged": {
+            "medianMs": 1.1758,
+            "meanMs": 1.2221,
+            "minMs": 1.1563,
+            "maxMs": 1.4082,
+            "medianUsPerQuery": 47.032,
+            "opsPerGrid": {
+              "mergedRangeQueries": 50,
+              "timeRangeCount": 72,
+              "binarySearchComparisons": 1280,
+              "notesFetched": 7006,
+              "candidateNotes": 7006,
+              "occluderChecks": 7006,
+              "visibleNotes": 6150,
+              "clippedByOccluder": 856
+            }
+          }
+        },
+        "parityMismatches": 0,
+        "countsAtMid": {
+          "reference": 333,
+          "segment": 333,
+          "merged": 333,
+          "fullScan": 333
+        },
+        "countsAgree": true
+      },
+      {
+        "targetNoteCount": 5000,
+        "actualNoteCount": 5002,
+        "viewCount": 25,
+        "rounds": 24,
+        "strategies": {
+          "reference": {
+            "medianMs": 14.9135,
+            "meanMs": 15.2713,
+            "minMs": 14.5059,
+            "maxMs": 18.1208,
+            "medianUsPerQuery": 596.54,
+            "opsPerGrid": {
+              "intervalComputations": 50,
+              "noteFilterScans": 250100,
+              "notesExamined": 125050,
+              "intervalComparisons": 167104,
+              "clippedByTime": 89976,
+              "occluderChecks": 35074,
+              "clippedByOccluder": 4242,
+              "visibleNotes": 30832
+            }
+          },
+          "segment": {
+            "medianMs": 8.2825,
+            "meanMs": 10.0522,
+            "minMs": 7.953,
+            "maxMs": 45.6773,
+            "medianUsPerQuery": 331.3,
+            "opsPerGrid": {
+              "segmentEvaluations": 225,
+              "timeRangeCount": 131,
+              "binarySearchComparisons": 2968,
+              "notesFetched": 35074,
+              "candidateNotes": 35074,
+              "occluderChecks": 35074,
+              "visibleNotes": 30832,
+              "clippedByOccluder": 4242,
+              "duplicateCandidates": 14
+            }
+          },
+          "merged": {
+            "medianMs": 7.8843,
+            "meanMs": 7.8892,
+            "minMs": 7.6988,
+            "maxMs": 8.1571,
+            "medianUsPerQuery": 315.372,
+            "opsPerGrid": {
+              "mergedRangeQueries": 50,
+              "timeRangeCount": 72,
+              "binarySearchComparisons": 1646,
+              "notesFetched": 35074,
+              "candidateNotes": 35074,
+              "occluderChecks": 35074,
+              "visibleNotes": 30832,
+              "clippedByOccluder": 4242
+            }
+          }
+        },
+        "parityMismatches": 0,
+        "countsAtMid": {
+          "reference": 1684,
+          "segment": 1684,
+          "merged": 1684,
+          "fullScan": 1684
+        },
+        "countsAgree": true
+      },
+      {
+        "targetNoteCount": 20000,
+        "actualNoteCount": 20002,
+        "viewCount": 25,
+        "rounds": 12,
+        "strategies": {
+          "reference": {
+            "medianMs": 72.2691,
+            "meanMs": 81.8124,
+            "minMs": 66.6255,
+            "maxMs": 129.4997,
+            "medianUsPerQuery": 2890.764,
+            "opsPerGrid": {
+              "intervalComputations": 50,
+              "noteFilterScans": 1000100,
+              "notesExamined": 500050,
+              "intervalComparisons": 670562,
+              "clippedByTime": 360158,
+              "occluderChecks": 139892,
+              "visibleNotes": 122696,
+              "clippedByOccluder": 17196
+            }
+          },
+          "segment": {
+            "medianMs": 41.5016,
+            "meanMs": 41.7888,
+            "minMs": 40.9013,
+            "maxMs": 44.9872,
+            "medianUsPerQuery": 1660.064,
+            "opsPerGrid": {
+              "segmentEvaluations": 225,
+              "timeRangeCount": 131,
+              "binarySearchComparisons": 3485,
+              "notesFetched": 139892,
+              "candidateNotes": 139892,
+              "occluderChecks": 139892,
+              "visibleNotes": 122696,
+              "clippedByOccluder": 17196
+            }
+          },
+          "merged": {
+            "medianMs": 41.5064,
+            "meanMs": 41.5344,
+            "minMs": 40.8212,
+            "maxMs": 42.394,
+            "medianUsPerQuery": 1660.256,
+            "opsPerGrid": {
+              "mergedRangeQueries": 50,
+              "timeRangeCount": 72,
+              "binarySearchComparisons": 1919,
+              "notesFetched": 139892,
+              "candidateNotes": 139892,
+              "occluderChecks": 139892,
+              "visibleNotes": 122696,
+              "clippedByOccluder": 17196
+            }
+          }
+        },
+        "parityMismatches": 0,
+        "countsAtMid": {
+          "reference": 6719,
+          "segment": 6719,
+          "merged": 6719,
+          "fullScan": 6719
+        },
+        "countsAgree": true
+      },
+      {
+        "targetNoteCount": 100000,
+        "actualNoteCount": 100002,
+        "viewCount": 25,
+        "rounds": 12,
+        "strategies": {
+          "reference": {
+            "medianMs": 473.8796,
+            "meanMs": 508.4023,
+            "minMs": 454.9566,
+            "maxMs": 765.4744,
+            "medianUsPerQuery": 18955.184,
+            "opsPerGrid": {
+              "intervalComputations": 50,
+              "noteFilterScans": 5000100,
+              "notesExamined": 2500050,
+              "intervalComparisons": 3346130,
+              "clippedByTime": 1797662,
+              "occluderChecks": 702388,
+              "visibleNotes": 615045,
+              "clippedByOccluder": 87343
+            }
+          },
+          "segment": {
+            "medianMs": 341.9037,
+            "meanMs": 342.3831,
+            "minMs": 331.0013,
+            "maxMs": 377.165,
+            "medianUsPerQuery": 13676.148,
+            "opsPerGrid": {
+              "segmentEvaluations": 225,
+              "timeRangeCount": 131,
+              "binarySearchComparisons": 4102,
+              "notesFetched": 702388,
+              "candidateNotes": 702388,
+              "occluderChecks": 702388,
+              "visibleNotes": 615045,
+              "clippedByOccluder": 87343,
+              "duplicateCandidates": 27
+            }
+          },
+          "merged": {
+            "medianMs": 362.3916,
+            "meanMs": 394.5044,
+            "minMs": 332.4707,
+            "maxMs": 630.9777,
+            "medianUsPerQuery": 14495.664,
+            "opsPerGrid": {
+              "mergedRangeQueries": 50,
+              "timeRangeCount": 72,
+              "binarySearchComparisons": 2257,
+              "notesFetched": 702388,
+              "candidateNotes": 702388,
+              "occluderChecks": 702388,
+              "visibleNotes": 615045,
+              "clippedByOccluder": 87343
+            }
+          }
+        },
+        "parityMismatches": 0,
+        "countsAtMid": {
+          "reference": 33437,
+          "segment": 33437,
+          "merged": 33437,
+          "fullScan": 33437
+        },
+        "countsAgree": true
+      }
+    ]
+  },
+  "hotpathBeforeAfter": {
+    "productionStrategy": "segment",
+    "batches": [
+      {
+        "batch": 1,
+        "sameInputs": "73 个相同观察视图",
+        "referenceMedianMs": 0.4675,
+        "hotMedianMs": 0.3988,
+        "speedup": 1.17,
+        "referenceOpsPerGrid": {
+          "intervalComputations": 146,
+          "noteFilterScans": 10074,
+          "notesExamined": 5037,
+          "intervalComparisons": 6538,
+          "occluderChecks": 1973,
+          "visibleNotes": 1723,
+          "clippedByOccluder": 250,
+          "clippedByTime": 3064
+        },
+        "hotOpsPerGrid": {
+          "segmentEvaluations": 438,
+          "timeRangeCount": 384,
+          "binarySearchComparisons": 3906,
+          "notesFetched": 1973,
+          "candidateNotes": 1973,
+          "occluderChecks": 1973,
+          "visibleNotes": 1723,
+          "clippedByOccluder": 250
+        },
+        "signatureParity": true
+      },
+      {
+        "batch": 2,
+        "sameInputs": "73 个相同观察视图",
+        "referenceMedianMs": 0.4584,
+        "hotMedianMs": 0.3824,
+        "speedup": 1.2,
+        "referenceOpsPerGrid": {
+          "intervalComputations": 146,
+          "noteFilterScans": 10074,
+          "notesExamined": 5037,
+          "intervalComparisons": 6538,
+          "occluderChecks": 1973,
+          "visibleNotes": 1723,
+          "clippedByOccluder": 250,
+          "clippedByTime": 3064
+        },
+        "hotOpsPerGrid": {
+          "segmentEvaluations": 438,
+          "timeRangeCount": 384,
+          "binarySearchComparisons": 3906,
+          "notesFetched": 1973,
+          "candidateNotes": 1973,
+          "occluderChecks": 1973,
+          "visibleNotes": 1723,
+          "clippedByOccluder": 250
+        },
+        "signatureParity": true
+      },
+      {
+        "batch": 3,
+        "sameInputs": "73 个相同观察视图",
+        "referenceMedianMs": 0.4551,
+        "hotMedianMs": 0.3828,
+        "speedup": 1.19,
+        "referenceOpsPerGrid": {
+          "intervalComputations": 146,
+          "noteFilterScans": 10074,
+          "notesExamined": 5037,
+          "intervalComparisons": 6538,
+          "occluderChecks": 1973,
+          "visibleNotes": 1723,
+          "clippedByOccluder": 250,
+          "clippedByTime": 3064
+        },
+        "hotOpsPerGrid": {
+          "segmentEvaluations": 438,
+          "timeRangeCount": 384,
+          "binarySearchComparisons": 3906,
+          "notesFetched": 1973,
+          "candidateNotes": 1973,
+          "occluderChecks": 1973,
+          "visibleNotes": 1723,
+          "clippedByOccluder": 250
+        },
+        "signatureParity": true
+      }
+    ]
+  },
+  "checks": [
+    {
+      "id": "grid-parity",
+      "name": "样本谱全时间轴索引集合与全谱扫描一致",
+      "ok": true,
+      "detail": "73 视图 × 3 策略"
+    },
+    {
+      "id": "clip-audit",
+      "name": "裁剪事件分类与索引可见集合一致",
+      "ok": true,
+      "detail": "不一致时刻 0"
+    },
+    {
+      "id": "boundary-local-invalidation",
+      "name": "反向/重叠边界分表维护，改曲线局部失效且全扫核验通过（含最后远音符）",
+      "ok": true
+    },
+    {
+      "id": "slow-playback",
+      "name": "高速谱常速/放慢在相同音乐时刻可见集合一致",
+      "ok": true,
+      "detail": "49 个精确拍位时刻，不一致 0；回放稳定=true"
+    },
+    {
+      "id": "overlap-coexist",
+      "name": "同刻倒向+正向轨可见集合与全谱扫描一致（OVL-F/OVL-R）",
+      "ok": true
+    },
+    {
+      "id": "scale-counts",
+      "name": "放大各规模三策略可见计数一致",
+      "ok": true
+    },
+    {
+      "id": "hotpath-repeat",
+      "name": "修改热点后相同输入/观察区间重复测量签名一致",
+      "ok": true
+    },
+    {
+      "id": "beat-records",
+      "name": "拍位回指记录生成完整",
+      "ok": true
+    }
+  ],
+  "overallOk": true
+}

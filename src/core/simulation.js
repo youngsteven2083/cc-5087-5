@@ -85,11 +85,14 @@ export class Simulation {
 
   recordSnapshot() {
     const visible = getVisibleNotes(this.chart, this.audioTime, this.view);
+    const beat = this.chart.beatGrid ? this.chart.beatGrid.beatAtTime(this.audioTime) : null;
     this.visibilityLog.push({
       time: this.audioTime,
       viewMiles: this.view.viewMiles,
       count: visible.length,
       ids: visible.map((v) => v.note.id),
+      beatIndex: beat ? beat.index : null,
+      beatRef: beat ? beat.beatRef : null,
     });
   }
 

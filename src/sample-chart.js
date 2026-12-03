@@ -78,6 +78,7 @@ export function buildSampleChart() {
     occluders: [
       { id: 'blind-band', yTop: 0.36, yBottom: 0.5 },
     ],
+    beat: { bpm: 120, beatsPerBar: 4 },
   });
 
   const { height, judgeY, viewMiles } = DEFAULT_VIEW;

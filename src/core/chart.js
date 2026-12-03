@@ -1,6 +1,15 @@
 import { insideAnyInterval } from './timeline.js';
+import { createBeatGrid } from './beat.js';
+import {
+  EPS,
+  isNoteOccluded,
+  noteScreenY,
+  occluderPixelRanges,
+} from './view.js';
+import { getChartVisibilityIndex } from './visibility-index.js';
 
-const EPS = 1e-9;
+export { noteScreenY };
+export { EPS };
 
 export function createChart(def) {
   const lanes = def.lanes.map((lane) => ({
@@ -26,6 +35,7 @@ export function createChart(def) {
     laneId: o.laneId ?? null,
     yTop: o.yTop,
     yBottom: o.yBottom,
+    enabled: o.enabled !== false,
   }));
 
   return {
@@ -35,27 +45,21 @@ export function createChart(def) {
     laneById,
     notes,
     occluders,
+    beatGrid: def.beat ? createBeatGrid(def.beat) : null,
   };
 }
 
-// view: { height(px), judgeY(fraction), viewMiles(miles per full height), viewMileage }
-export function noteScreenY(note, view) {
-  return view.height * (view.judgeY - (note.mileage - view.viewMileage) / view.viewMiles);
-}
-
-function occluderRange(o, view) {
-  const top = view.height * o.yTop;
-  const bottom = view.height * o.yBottom;
-  return [Math.min(top, bottom), Math.max(top, bottom)];
-}
-
-function occluded(chart, note, view, y) {
-  for (const o of chart.occluders) {
-    if (o.laneId !== null && o.laneId !== note.laneId) continue;
-    const [top, bottom] = occluderRange(o, view);
-    if (y >= top - EPS && y <= bottom + EPS) return true;
+// 速度曲线修改后，音符的显示里程来自其所在轨时间线，需要按新曲线重建。
+// 音符的音频时刻与排序不变，因此时间索引本身无需重建，只刷新 mileage。
+export function rebuildNoteMileages(chart, laneId = null) {
+  let rebuilt = 0;
+  for (const note of chart.notes) {
+    if (laneId && note.laneId !== laneId) continue;
+    const lane = chart.laneById.get(note.laneId);
+    note.mileage = lane.timeline.mileageAt(note.time);
+    rebuilt += 1;
   }
-  return false;
+  return rebuilt;
 }
 
 function candidateIntervals(lane, view) {
@@ -64,7 +68,13 @@ function candidateIntervals(lane, view) {
   return lane.timeline.inverseMileageRange(mBottom, mTop);
 }
 
-export function getVisibleNotes(chart, time, view) {
+function occluded(chart, note, view, y) {
+  return isNoteOccluded(occluderPixelRanges(chart.occluders, view.height), note, y);
+}
+
+// 现有计算（参照实现）：每轨反解合并区间后全量枚举该轨音符。
+// 测量条件固定时它是索引版热点的正确性与耗时基准。
+export function getVisibleNotesReference(chart, time, view) {
   const result = [];
   for (const lane of chart.lanes) {
     const intervals = candidateIntervals(lane, view);
@@ -81,12 +91,49 @@ export function getVisibleNotes(chart, time, view) {
   return result;
 }
 
+// 生产热点策略由实测选定（见 results/measurement-results.json 的
+// strategySelection）。可通过 setVisibilityStrategy 切换对照。
+let defaultStrategy = 'segment';
+
+export function setVisibilityStrategy(strategy) {
+  if (!['segment', 'merged', 'reference'].includes(strategy)) {
+    throw new Error(`unknown visibility strategy ${strategy}`);
+  }
+  defaultStrategy = strategy;
+}
+
+export function getVisibilityStrategy() {
+  return defaultStrategy;
+}
+
+// view: { height(px), judgeY(fraction), viewMiles(miles per full height), viewMileage }
+// time 参数保留 API 对称；显隐只依赖 view 所表达的观察窗口。
+export function getVisibleNotes(chart, time, view, options = {}) {
+  const strategy = options.strategy ?? defaultStrategy;
+  if (strategy === 'reference') {
+    return getVisibleNotesReference(chart, time, view);
+  }
+  return getChartVisibilityIndex(chart).query(view, {
+    strategy,
+    stats: options.stats,
+  }).items;
+}
+
+export function getVisibleNotesWithStats(chart, time, view, options = {}) {
+  const strategy = options.strategy ?? defaultStrategy;
+  if (strategy === 'reference') {
+    return { items: getVisibleNotesReference(chart, time, view), stats: null };
+  }
+  return getChartVisibilityIndex(chart).query(view, { strategy });
+}
+
 export function fullScanVisibleNotes(chart, view) {
   const result = [];
+  const occRanges = occluderPixelRanges(chart.occluders, view.height);
   for (const note of chart.notes) {
     const y = noteScreenY(note, view);
     if (y < -EPS || y > view.height + EPS) continue;
-    if (occluded(chart, note, view, y)) continue;
+    if (isNoteOccluded(occRanges, note, y)) continue;
     result.push({ note, y });
   }
   result.sort((a, b) => a.y - b.y || a.note.id.localeCompare(b.note.id));

@@ -1,4 +1,4 @@
-import { getVisibleNotes, hitTest, noteScreenY } from '../src/core/chart.js';
+import { getVisibleNotes, hitTest, noteScreenY, fullScanVisibleNotes } from '../src/core/chart.js';
 import { Simulation } from '../src/core/simulation.js';
 import {
   assertInverseMatchesBruteForce,
@@ -6,6 +6,9 @@ import {
   assertMultiInterval,
 } from '../src/core/verify.js';
 import { saveRun, loadRun, assertReportsMatch } from '../src/core/storage.js';
+import { occluderPixelRanges, isNoteOccluded } from '../src/core/view.js';
+import { getChartVisibilityIndex } from '../src/core/visibility-index.js';
+import { mountOcclusionLab } from './occlusion-lab.js';
 import {
   buildSampleChart,
   buildDeterministicInputs,
@@ -83,7 +86,9 @@ function draw() {
   ctx.lineTo(W, judgeY);
   ctx.stroke();
 
+  const occRanges = occluderPixelRanges(chart.occluders, H);
   for (const o of chart.occluders) {
+    if (o.enabled === false) continue;
     const top = H * o.yTop;
     const bottom = H * o.yBottom;
     ctx.fillStyle = 'rgba(239,111,108,0.22)';
@@ -93,7 +98,7 @@ function draw() {
     ctx.strokeRect(0.5, top + 0.5, W - 1, bottom - top - 1);
     ctx.setLineDash([]);
     ctx.fillStyle = '#ef6f6c';
-    ctx.fillText('遮挡带', 10, top + 16);
+    ctx.fillText(`遮挡带${o.laneId ? ` · ${o.laneId} 轨` : ' · 全轨'}`, 10, top + 16);
   }
 
   const visible = getVisibleNotes(chart, sim.audioTime, view);
@@ -116,18 +121,33 @@ function draw() {
     }
   }
 
-  // 遮挡带内的音符画为虚影，表示存在但不可见。
+  // 遮挡带内的音符画为虚影，表示存在但不可见；判定与显隐热点共用 view.js 谓词。
   for (const note of chart.notes) {
     if (visibleIds.has(note.id)) continue;
     const y = noteScreenY(note, view);
     if (y < 0 || y > H) continue;
-    const inBand = chart.occluders.some((o) => y >= H * o.yTop && y <= H * o.yBottom);
-    if (!inBand) continue;
+    if (!isNoteOccluded(occRanges, note, y)) continue;
     const x = LANE_X[note.laneId] + LANE_W / 2;
     ctx.fillStyle = 'rgba(239,111,108,0.35)';
     ctx.beginPath();
     ctx.ellipse(x, y, LANE_W * 0.32, 9, 0, 0, Math.PI * 2);
     ctx.fill();
+  }
+
+  // 遮挡实验室打开的组：黄色描边环标出被遮挡/被操作的音符（含已变为可见者）。
+  if (labState.highlightIds.size > 0) {
+    for (const note of chart.notes) {
+      if (!labState.highlightIds.has(note.id)) continue;
+      const y = noteScreenY(note, view);
+      if (y < -20 || y > H + 20) continue;
+      const x = LANE_X[note.laneId] + LANE_W / 2;
+      ctx.strokeStyle = '#ffe066';
+      ctx.lineWidth = 2.5;
+      ctx.beginPath();
+      ctx.ellipse(x, y, LANE_W * 0.38, 13, 0, 0, Math.PI * 2);
+      ctx.stroke();
+      ctx.lineWidth = 1;
+    }
   }
 
   el('hud-time').textContent = `音频时刻 ${sim.audioTime.toFixed(2)}s`;
@@ -299,7 +319,47 @@ el('btn-selftest').addEventListener('click', () => {
       };
       assertVisibleSetsAgree(chart, view, `t=${t}`);
     }
-    setStatus('浏览器自检通过：反解、多候选区间、可见集合与全谱扫描一致。');
+
+    // 区间索引三策略与独立全谱扫描逐时刻比对（遮挡带可能已被实验室改动）。
+    const idx = getChartVisibilityIndex(chart);
+    for (const strategy of ['segment', 'merged', 'reference']) {
+      for (let t = 0; t <= 18; t += 0.5) {
+        const view = {
+          height: H,
+          judgeY: DEFAULT_VIEW.judgeY,
+          viewMiles: 4,
+          viewMileage: zz.mileageAt(t),
+          time: t,
+        };
+        const ids = getVisibleNotes(chart, t, view, { strategy }).map((v) => v.note.id).sort();
+        const scan = fullScanVisibleNotes(chart, view).map((v) => v.note.id).sort();
+        if (ids.length !== scan.length || ids.some((id, i) => id !== scan[i])) {
+          throw new Error(`${strategy} t=${t} 可见集合与全谱扫描不一致`);
+        }
+      }
+    }
+
+    // 反向/重叠边界分表与局部失效：丢弃日志必须包含 reverse#1，失效后查询仍一致。
+    const snapBefore = idx.boundarySnapshot('Z');
+    if (!snapBefore.reverseBoundaries.some((b) => b.segmentIndex === 1)) {
+      throw new Error('Z 轨反向段#1 边界表缺失');
+    }
+    const logEntry = idx.invalidateLaneSegment('Z', 1, 'browser-selftest');
+    if (!logEntry.droppedKeys.includes('reverse#1')) {
+      throw new Error('局部失效日志未记录丢弃 reverse#1');
+    }
+    const canonView = {
+      height: H, judgeY: DEFAULT_VIEW.judgeY, viewMiles: 4,
+      viewMileage: zz.mileageAt(4.8), time: 4.8,
+    };
+    const afterInvalidate = getVisibleNotes(chart, 4.8, canonView, { strategy: 'segment' })
+      .map((v) => v.note.id).sort();
+    const canonScan = fullScanVisibleNotes(chart, canonView).map((v) => v.note.id).sort();
+    if (afterInvalidate.length !== canonScan.length || afterInvalidate.some((id, i) => id !== canonScan[i])) {
+      throw new Error('局部失效后 segment 集合与全扫不一致');
+    }
+
+    setStatus('浏览器自检通过：反解、多区间、三策略索引集合=全谱扫描，边界局部失效后仍一致。');
   } catch (err) {
     setStatus(`浏览器自检失败：${err.message}`, 'bad');
   }
@@ -324,6 +384,28 @@ window.addEventListener('keydown', (e) => {
     el('view-miles').value = next;
     el('view-miles').dispatchEvent(new Event('input'));
   }
+});
+
+const labState = { highlightIds: new Set() };
+
+window.__RHYTHM__ = {
+  chart,
+  probes,
+  get sim() { return sim; },
+  draw,
+  labState,
+  getVisibleNotes,
+  fullScanVisibleNotes,
+  getChartVisibilityIndex,
+};
+
+mountOcclusionLab({
+  chart,
+  probes,
+  getSim: () => sim,
+  redraw: draw,
+  setStatus,
+  labState,
 });
 
 draw();

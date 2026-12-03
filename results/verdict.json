@@ -1,0 +1,312 @@
+{
+  "taskId": "20d1b0ba-0cd5-4b29-a106-b78f33238adf",
+  "overallOk": true,
+  "selectedStrategy": "segment",
+  "productionStrategy": "segment",
+  "checks": [
+    {
+      "id": "grid-parity",
+      "ok": true,
+      "detail": "73 视图 × 3 策略"
+    },
+    {
+      "id": "clip-audit",
+      "ok": true,
+      "detail": "不一致时刻 0"
+    },
+    {
+      "id": "boundary-local-invalidation",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "id": "slow-playback",
+      "ok": true,
+      "detail": "49 个精确拍位时刻，不一致 0；回放稳定=true"
+    },
+    {
+      "id": "overlap-coexist",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "id": "scale-counts",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "id": "hotpath-repeat",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "id": "beat-records",
+      "ok": true,
+      "detail": null
+    }
+  ],
+  "overlap": {
+    "ok": true,
+    "time": 2.5,
+    "forwardId": "OVL-F",
+    "reverseId": "OVL-R",
+    "counts": {
+      "reference": 28,
+      "segmentIndex": 28,
+      "mergedIndex": 28,
+      "fullScan": 28
+    },
+    "setsAgreeWithFullScan": true,
+    "bothPresentOnSameScreen": true
+  },
+  "boundary": {
+    "ok": true,
+    "localInvalidationScopeOk": true,
+    "farLastNoteOk": true
+  },
+  "slowPlaybackOk": true,
+  "scaleRows": [
+    {
+      "noteCount": 66,
+      "countsAtMid": {
+        "reference": 17,
+        "segment": 17,
+        "merged": 17,
+        "fullScan": 17
+      },
+      "countsAgree": true,
+      "parityMismatches": 0,
+      "medianMs": {
+        "reference": 0.457,
+        "segment": 0.2534,
+        "merged": 0.0998
+      },
+      "opsPerGrid": {
+        "reference": {
+          "intervalComputations": 50,
+          "noteFilterScans": 3300,
+          "notesExamined": 1650,
+          "intervalComparisons": 2264,
+          "clippedByTime": 1205,
+          "occluderChecks": 445,
+          "visibleNotes": 398,
+          "clippedByOccluder": 47
+        },
+        "segment": {
+          "segmentEvaluations": 225,
+          "timeRangeCount": 131,
+          "binarySearchComparisons": 1368,
+          "notesFetched": 445,
+          "candidateNotes": 445,
+          "occluderChecks": 445,
+          "visibleNotes": 398,
+          "clippedByOccluder": 47
+        },
+        "merged": {
+          "mergedRangeQueries": 50,
+          "timeRangeCount": 72,
+          "binarySearchComparisons": 748,
+          "notesFetched": 445,
+          "candidateNotes": 445,
+          "occluderChecks": 445,
+          "visibleNotes": 398,
+          "clippedByOccluder": 47
+        }
+      }
+    },
+    {
+      "noteCount": 1002,
+      "countsAtMid": {
+        "reference": 333,
+        "segment": 333,
+        "merged": 333,
+        "fullScan": 333
+      },
+      "countsAgree": true,
+      "parityMismatches": 0,
+      "medianMs": {
+        "reference": 2.4205,
+        "segment": 1.2143,
+        "merged": 1.1758
+      },
+      "opsPerGrid": {
+        "reference": {
+          "intervalComputations": 50,
+          "noteFilterScans": 50100,
+          "notesExamined": 25050,
+          "intervalComparisons": 33570,
+          "clippedByTime": 18044,
+          "occluderChecks": 7006,
+          "visibleNotes": 6150,
+          "clippedByOccluder": 856
+        },
+        "segment": {
+          "segmentEvaluations": 225,
+          "timeRangeCount": 131,
+          "binarySearchComparisons": 2342,
+          "notesFetched": 7006,
+          "candidateNotes": 7006,
+          "occluderChecks": 7006,
+          "visibleNotes": 6150,
+          "clippedByOccluder": 856
+        },
+        "merged": {
+          "mergedRangeQueries": 50,
+          "timeRangeCount": 72,
+          "binarySearchComparisons": 1280,
+          "notesFetched": 7006,
+          "candidateNotes": 7006,
+          "occluderChecks": 7006,
+          "visibleNotes": 6150,
+          "clippedByOccluder": 856
+        }
+      }
+    },
+    {
+      "noteCount": 5002,
+      "countsAtMid": {
+        "reference": 1684,
+        "segment": 1684,
+        "merged": 1684,
+        "fullScan": 1684
+      },
+      "countsAgree": true,
+      "parityMismatches": 0,
+      "medianMs": {
+        "reference": 14.9135,
+        "segment": 8.2825,
+        "merged": 7.8843
+      },
+      "opsPerGrid": {
+        "reference": {
+          "intervalComputations": 50,
+          "noteFilterScans": 250100,
+          "notesExamined": 125050,
+          "intervalComparisons": 167104,
+          "clippedByTime": 89976,
+          "occluderChecks": 35074,
+          "clippedByOccluder": 4242,
+          "visibleNotes": 30832
+        },
+        "segment": {
+          "segmentEvaluations": 225,
+          "timeRangeCount": 131,
+          "binarySearchComparisons": 2968,
+          "notesFetched": 35074,
+          "candidateNotes": 35074,
+          "occluderChecks": 35074,
+          "visibleNotes": 30832,
+          "clippedByOccluder": 4242,
+          "duplicateCandidates": 14
+        },
+        "merged": {
+          "mergedRangeQueries": 50,
+          "timeRangeCount": 72,
+          "binarySearchComparisons": 1646,
+          "notesFetched": 35074,
+          "candidateNotes": 35074,
+          "occluderChecks": 35074,
+          "visibleNotes": 30832,
+          "clippedByOccluder": 4242
+        }
+      }
+    },
+    {
+      "noteCount": 20002,
+      "countsAtMid": {
+        "reference": 6719,
+        "segment": 6719,
+        "merged": 6719,
+        "fullScan": 6719
+      },
+      "countsAgree": true,
+      "parityMismatches": 0,
+      "medianMs": {
+        "reference": 72.2691,
+        "segment": 41.5016,
+        "merged": 41.5064
+      },
+      "opsPerGrid": {
+        "reference": {
+          "intervalComputations": 50,
+          "noteFilterScans": 1000100,
+          "notesExamined": 500050,
+          "intervalComparisons": 670562,
+          "clippedByTime": 360158,
+          "occluderChecks": 139892,
+          "visibleNotes": 122696,
+          "clippedByOccluder": 17196
+        },
+        "segment": {
+          "segmentEvaluations": 225,
+          "timeRangeCount": 131,
+          "binarySearchComparisons": 3485,
+          "notesFetched": 139892,
+          "candidateNotes": 139892,
+          "occluderChecks": 139892,
+          "visibleNotes": 122696,
+          "clippedByOccluder": 17196
+        },
+        "merged": {
+          "mergedRangeQueries": 50,
+          "timeRangeCount": 72,
+          "binarySearchComparisons": 1919,
+          "notesFetched": 139892,
+          "candidateNotes": 139892,
+          "occluderChecks": 139892,
+          "visibleNotes": 122696,
+          "clippedByOccluder": 17196
+        }
+      }
+    },
+    {
+      "noteCount": 100002,
+      "countsAtMid": {
+        "reference": 33437,
+        "segment": 33437,
+        "merged": 33437,
+        "fullScan": 33437
+      },
+      "countsAgree": true,
+      "parityMismatches": 0,
+      "medianMs": {
+        "reference": 473.8796,
+        "segment": 341.9037,
+        "merged": 362.3916
+      },
+      "opsPerGrid": {
+        "reference": {
+          "intervalComputations": 50,
+          "noteFilterScans": 5000100,
+          "notesExamined": 2500050,
+          "intervalComparisons": 3346130,
+          "clippedByTime": 1797662,
+          "occluderChecks": 702388,
+          "visibleNotes": 615045,
+          "clippedByOccluder": 87343
+        },
+        "segment": {
+          "segmentEvaluations": 225,
+          "timeRangeCount": 131,
+          "binarySearchComparisons": 4102,
+          "notesFetched": 702388,
+          "candidateNotes": 702388,
+          "occluderChecks": 702388,
+          "visibleNotes": 615045,
+          "clippedByOccluder": 87343,
+          "duplicateCandidates": 27
+        },
+        "merged": {
+          "mergedRangeQueries": 50,
+          "timeRangeCount": 72,
+          "binarySearchComparisons": 2257,
+          "notesFetched": 702388,
+          "candidateNotes": 702388,
+          "occluderChecks": 702388,
+          "visibleNotes": 615045,
+          "clippedByOccluder": 87343
+        }
+      }
+    }
+  ]
+}

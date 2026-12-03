@@ -46,6 +46,29 @@ export function loadRun(key = 'rhythm-station.run') {
   return payload;
 }
 
+const RECORDS_FORMAT_VERSION = 1;
+
+export function saveBeatRecords(records, meta = {}, key = 'rhythm-station.beat-records') {
+  const payload = {
+    formatVersion: RECORDS_FORMAT_VERSION,
+    savedAt: new Date().toISOString(),
+    meta,
+    records,
+  };
+  write(key, JSON.stringify(payload));
+  return key;
+}
+
+export function loadBeatRecords(key = 'rhythm-station.beat-records') {
+  const raw = read(key);
+  if (raw === null) return null;
+  const payload = JSON.parse(raw);
+  if (payload.formatVersion !== RECORDS_FORMAT_VERSION) {
+    throw new Error(`unsupported beat records format ${payload.formatVersion}`);
+  }
+  return payload;
+}
+
 export function assertReportsMatch(replayReport, restored, messagePrefix = 'reload') {
   const fields = [
     'chartId', 'inputCount', 'clockRate', 'finalViewMiles',

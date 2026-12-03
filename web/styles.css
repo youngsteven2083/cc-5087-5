@@ -107,3 +107,92 @@ button:hover { border-color: var(--accent); }
   font-size: 12px;
   white-space: pre-wrap;
 }
+
+/* ---- 遮挡音符组实验室 ---- */
+.lab-panel {
+  width: 430px;
+  border-color: #4a3f2a;
+  box-shadow: inset 0 3px 0 var(--warn);
+}
+
+.btn-primary {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #0c0f15;
+  font-weight: 700;
+}
+.btn-primary:hover { filter: brightness(1.08); border-color: var(--accent); }
+
+button:disabled { opacity: 0.55; cursor: wait; }
+
+.slider-val {
+  float: right;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+
+.lab-readout {
+  background: #0e1219;
+  border: 1px solid #2a3242;
+  border-radius: 8px;
+  padding: 10px 12px;
+  margin: 10px 0 6px;
+  font-size: 15px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  color: var(--accent);
+}
+
+.lab-boundary {
+  background: #0e1219;
+  border: 1px solid #232b3a;
+  border-radius: 8px;
+  padding: 8px 10px;
+  margin: 0 0 8px;
+  font-size: 12px;
+  line-height: 1.6;
+  color: var(--dim);
+  word-break: break-all;
+}
+
+.lab-toggles {
+  align-items: center;
+}
+
+.check {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--dim);
+  font-size: 13px;
+}
+.check select {
+  background: #232b3a;
+  color: var(--ink);
+  border: 1px solid #33405a;
+  border-radius: 6px;
+  padding: 4px 6px;
+  font: inherit;
+}
+
+.lab-diff {
+  background: #0e1219;
+  border: 1px solid #232b3a;
+  border-radius: 8px;
+  padding: 10px;
+  max-height: 340px;
+  overflow: auto;
+  font-size: 12px;
+  line-height: 1.55;
+  white-space: pre-wrap;
+  font-variant-numeric: tabular-nums;
+}
+.lab-diff-empty { color: var(--dim); }
+
+.lab-out { max-height: 420px; }
+
+@media (max-width: 900px) {
+  .panel, .lab-panel { width: 100%; }
+  .layout { padding: 12px; gap: 12px; }
+  #screen { width: 100%; height: auto; }
+}

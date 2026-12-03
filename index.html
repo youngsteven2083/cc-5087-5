@@ -49,6 +49,58 @@
       <h2>最近点击回查</h2>
       <pre id="trace" class="report">点击画面中的音符位置以查看候选与可判定目标。</pre>
     </aside>
+
+    <aside class="panel lab-panel" id="occl-lab-panel">
+      <h1>遮挡音符组实验室</h1>
+      <p class="hint" id="lab-conditions">固定测量条件载入中…</p>
+
+      <div class="controls">
+        <button id="lab-open" class="btn-primary">打开带遮挡的下落音符组</button>
+        <button id="lab-measure">运行实测对比</button>
+        <button id="lab-records">同刻敲击回放 · 保存拍位记录</button>
+        <button id="lab-reset">复位条件</button>
+      </div>
+
+      <div id="lab-count-readout" class="lab-readout">当前可见 —</div>
+      <div id="lab-boundary" class="lab-boundary"></div>
+
+      <label class="slider">观测音乐时刻（相同音乐时刻比对）
+        <span id="lab-time-val" class="slider-val">4.80s</span>
+        <input id="lab-time" type="range" min="0" max="18" step="0.01" value="4.8" />
+      </label>
+      <label class="slider">视距（里程窗口）
+        <span id="lab-view-val" class="slider-val">4.0</span>
+        <input id="lab-view-miles" type="range" min="2" max="8" step="0.1" value="4" />
+      </label>
+      <label class="slider">遮挡带上沿 yTop（屏幕高度分数）
+        <span id="lab-band-top-val" class="slider-val">0.36</span>
+        <input id="lab-band-top" type="range" min="0.1" max="0.75" step="0.01" value="0.36" />
+      </label>
+      <label class="slider">遮挡带高度
+        <span id="lab-band-h-val" class="slider-val">0.14</span>
+        <input id="lab-band-height" type="range" min="0.02" max="0.4" step="0.01" value="0.14" />
+      </label>
+
+      <div class="controls lab-toggles">
+        <label class="check"><input type="checkbox" id="lab-band-enabled" checked /> 遮挡带生效</label>
+        <label class="check">显隐热点
+          <select id="lab-strategy">
+            <option value="segment" selected>段反向索引（实测选定）</option>
+            <option value="merged">合并时间区间</option>
+            <option value="reference">现有全谱计算（参照）</option>
+          </select>
+        </label>
+        <button id="lab-curve">改 Z 倒卷速度 · 局部失效</button>
+      </div>
+
+      <h2>可见计数前后差别</h2>
+      <div id="lab-diff" class="lab-diff">
+        <div class="lab-diff-empty">执行任意直接操作（拖时刻 / 遮挡带 / 视距、切换策略、改曲线）后，这里记录可见计数与集合的前后差别。</div>
+      </div>
+
+      <h2>组内音符与测量输出</h2>
+      <pre id="lab-out" class="report lab-out">点击「打开带遮挡的下落音符组」，以固定条件定位被遮挡的下落音符组。</pre>
+    </aside>
   </main>
   <script type="module" src="./web/demo.js"></script>
 </body>
